@@ -98,7 +98,8 @@ var REAL_LAST = md(new Date(2026, 10, 25));
 /* the data runs to Wed Nov 25; shift it forward in whole weeks so it always looks current */
 var SHIFT = Math.max(0, Math.floor((TODAY - REAL_LAST) / (7 * DAY))) * 7;
 function sd(s) { var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + SHIFT); return d; }
-function ts(s) { return s ? new Date(new Date('2026-' + s + ':00Z').getTime() + SHIFT * DAY) : null; }
+var RSHIFT = Math.max(0, Math.round((TODAY - new Date(2026, 10, 19)) / DAY)); /* restoration export was taken Nov 19 */
+function ts(s) { return s ? new Date(new Date('2026-' + s + ':00Z').getTime() + RSHIFT * DAY) : null; }
 var LAST = sd('2026-11-25');
 function fd(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
 function fs(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
@@ -128,7 +129,7 @@ function jobById(id) { return JOBS.filter(function (j) { return j.id === id; })[
 var TICKETS = D.tickets.map(function (t) {
   var us = [];
   for (var i = 0; i < t[5].length; i += 2) us.push([D.ut[+t[5][i]], D.resp[+t[5][i + 1]]]);
-  var exp = new Date(LAST.getTime() + t[3] * DAY), left = Math.round((exp - TODAY) / DAY);
+  var exp = new Date(TODAY.getTime() + t[3] * DAY), left = Math.round((exp - TODAY) / DAY);
   var st = left < 0 ? 'Expired' : t[2];
   return { job: t[0], num: t[1], st: st, exp: exp, left: left, r: t[4], us: us };
 });
@@ -274,7 +275,7 @@ function fieldDocs() {
       }).join('');
   } else if (S.dtab === 'locates') {
     body = TICKETS.filter(function (t) { return t.job === FJOB.id; }).sort(function (a, b) { return a.left - b.left; }).map(function (t) {
-      return '<div class="card col" style="padding:12px 14px;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Ticket ' + t.num + '</strong><span class="pill" style="background:' + TCOL[t.st] + '22;color:' + TCOL[t.st] + '">' + t.st + '</span></div><div style="font-size:12px;color:#4B5563">' + (t.left < 0 ? 'Expired ' + (-t.left) + ' days ago' : 'Expires in ' + t.left + ' days') + ' · ' + t.us.length + ' utilities</div></div>';
+      return '<div class="card col" style="padding:12px 14px;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Ticket ' + t.num + '</strong><span class="pill" style="background:' + TCOL[t.st] + '22;color:' + TCOL[t.st] + '">' + t.st + '</span></div><div style="font-size:12px;color:#4B5563">' + (t.left < 0 ? 'Expired ' + (-t.left) + ' days ago' : 'Expires in ' + t.left + (t.left === 1 ? ' day' : ' days')) + ' · ' + t.us.length + ' utilities</div></div>';
     }).join('');
   } else {
     body = RESTO.filter(function (r) { return r.job === FJOB.id && !r.done; }).sort(function (a, b) { return restoState(a)[2] - restoState(b)[2]; }).map(function (r) {
@@ -303,7 +304,7 @@ function officeToday() {
     '<div class="card"><div class="kl">Footage last workday</div><div class="kv">' + num(last.reduce(function (a, c) { return a + (c.ft || 0); }, 0)) + ' ft</div></div>' +
     '<div class="card"><div class="kl">Still waiting on dailies</div><div class="kv">' + missing.length + '</div><div style="font-size:12px;color:#4B5563">' + missing.map(function (j) { return j.crew; }).join(', ') + '</div></div></section>' +
     '<section class="card col"><h2>Jobs</h2><div class="tbl"><table><thead><tr><th>Job</th><th>Crew</th><th class="num">Last daily</th><th class="num">Machines</th><th>Clear runway</th><th>Note</th></tr></thead><tbody>' + prod + '</tbody></table></div></section>' +
-    '<section class="card col"><h2>Locates expiring soon</h2>' + (exp2.length ? '<div class="tbl"><table><thead><tr><th>Ticket</th><th>Job</th><th>Status</th><th>Expires</th></tr></thead><tbody>' + exp2.map(function (t) { return '<tr><td><button class="link" data-a="openTicket" data-v="' + t.num + '">' + t.num + '</button></td><td>' + jobById(t.job).label + '</td><td>' + t.st + '</td><td>' + (t.left === 0 ? 'Today' : 'In ' + t.left + ' days') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="sub">None.</div>') + '</section>';
+    '<section class="card col"><h2>Locates expiring soon</h2>' + (exp2.length ? '<div class="tbl"><table><thead><tr><th>Ticket</th><th>Job</th><th>Status</th><th>Expires</th></tr></thead><tbody>' + exp2.map(function (t) { return '<tr><td><button class="link" data-a="openTicket" data-v="' + t.num + '">' + t.num + '</button></td><td>' + jobById(t.job).label + '</td><td>' + t.st + '</td><td>' + (t.left === 0 ? 'Today' : t.left === 1 ? 'Tomorrow' : 'In ' + t.left + ' days') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="sub">None.</div>') + '</section>';
 }
 function officeDailies() {
   var lk = lastKey(), q = callsOn(lk);
