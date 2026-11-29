@@ -11,42 +11,54 @@
 :root{--ink:#16202A;--bg:#F4F5F2;--line:#E2E5E0;--muted:#4B5563;--orange:#E8590C;--orange-d:#C2410C;--green:#15803D}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
-button,input,textarea{font-family:inherit;color:inherit}
+button,input,textarea,select{font-family:inherit;color:inherit}
 .top{background:var(--ink);color:#fff}
-.top .in{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}
-.logo span{color:#FB923C}
+.top .in{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}.logo span{color:#FB923C}
 .tag{font-size:12px;background:#2A3642;padding:5px 10px;border-radius:999px;color:#E2E8F0}
 .roles{display:flex;flex-wrap:wrap;gap:4px}
 .roles button{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:transparent;color:#CBD5E1;font-size:14px;cursor:pointer}
 .roles button[aria-pressed=true]{background:#2A3642;color:#fff;font-weight:600}
-.wrap{max-width:1360px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:1400px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.shell{max-width:1400px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.snav{flex:1 1 180px;max-width:220px;display:flex;flex-direction:column;gap:4px}
+.snav button{min-height:44px;text-align:left;padding:0 14px;border-radius:10px;border:0;background:transparent;font-size:14px;cursor:pointer;color:var(--muted)}
+.snav button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--orange)}
+.smain{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:18px}
+@media (max-width:760px){.snav{max-width:none;flex-direction:row;flex-wrap:wrap}.snav button{background:#fff}}
 h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600}
 h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600}
 .sub{font-size:14px;color:var(--muted);padding-top:4px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
 .col{display:flex;flex-direction:column;gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-.grow{flex:999 1 600px;min-width:0}
-.side{flex:1 1 340px;min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.grow{flex:999 1 560px;min-width:0}.side{flex:1 1 320px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .kl{font-size:13px;color:var(--muted)}.kv{font-size:26px;font-weight:700;padding-top:4px}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
-th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:#FAFBF9}
+td.wrapc{white-space:normal;min-width:200px}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.p-wait{background:#FEF3C7;color:#78350F}.p-ok{background:#DCFCE7;color:#14532D}.p-bad{background:#FEE2E2;color:#7F1D1D}.p-gray{background:#EEF0EC;color:#374151}
+.p-wait{background:#FEF3C7;color:#78350F}.p-ok{background:#DCFCE7;color:#14532D}.p-bad{background:#FEE2E2;color:#7F1D1D}.p-gray{background:#EEF0EC;color:#374151}.p-blue{background:#DBEAFE;color:#1E3A8A}
 .btn{min-height:48px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid #CBD5E1;background:#fff}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
-.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}.btn.go{background:var(--green);border-color:var(--green);color:#fff}
 .btn.sm{min-height:44px;font-size:14px;padding:0 14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font-size:13px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .alert{border-radius:10px;padding:10px 14px;font-size:13px}
-.a-red{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D}.a-yel{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F}
+.a-red{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D}.a-yel{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F}.a-blue{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1}
-.f input,.f textarea{min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:16px;font-weight:600;width:100%}
-.f textarea{padding:10px 12px;font-size:14px;font-weight:400;resize:vertical}
+.f input,.f textarea,.f select{min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:15px;width:100%;background:#fff}
+.f textarea{padding:10px 12px;font-size:14px;resize:vertical}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.map{width:100%;background:#F8FAF7;border:1px solid var(--line);border-radius:12px;display:block;cursor:crosshair}
+.bar{height:10px;border-radius:999px;background:var(--line)}.bar i{display:block;height:10px;border-radius:999px;background:var(--orange)}
+.link{background:none;border:0;padding:0;min-height:36px;font-size:14px;font-weight:700;color:#1D4ED8;cursor:pointer;text-align:left}
+.chk{width:20px;height:20px;accent-color:var(--orange);margin:0}
 .stage{display:flex;justify-content:center;padding:24px 12px}
 .phone{width:390px;max-width:100%;height:min(844px,calc(100vh - 110px));min-height:620px;background:var(--bg);border:10px solid #0B1117;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.18)}
 @media (max-width:520px){.stage{padding:0}.phone{border:0;border-radius:0;width:100%;height:calc(100vh - 116px);min-height:0}}
@@ -59,329 +71,465 @@ th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;le
 .back{background:none;border:0;color:#FDBA74;font-size:14px;font-weight:600;text-align:left;padding:0;min-height:32px;cursor:pointer}
 .item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font-size:15px}
 .item.hot{border:2px solid var(--orange)}
-.ico{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:#EEF0EC}
+.ico{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:#EEF0EC;font-size:11px;font-weight:700}
 .sec{margin:0;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
 .seg{display:grid;gap:6px}
-.seg button{min-height:44px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.seg button{min-height:44px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.photo{height:76px;border-radius:10px;background:#334155;color:#E2E8F0;font-size:11px;display:flex;align-items:flex-end;padding:6px}
 .qcard{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-size:14px}
 .qcard[aria-pressed=true]{border:2px solid var(--orange)}
-.bar{height:10px;border-radius:999px;background:var(--line)}.bar i{display:block;height:10px;border-radius:999px;background:var(--orange)}
-.link{background:none;border:0;padding:0;min-height:44px;font-size:14px;font-weight:700;color:#1D4ED8;cursor:pointer;text-align:left}
-.chk{width:20px;height:20px;accent-color:var(--orange);margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:5}
+.g-ok{background:#DCFCE7}.g-mid{background:#FEF3C7}.g-lo{background:#FEE2E2}.g-z{color:#9CA3AF}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <div style="display:flex;align-items:center;gap:12px"><div class="logo">Field<span>OSS</span></div><span class="tag">Demo · sample data</span></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="logo">Field<span>OSS</span></div><span class="tag">Demo · real field data, names and places removed</span></div>
   <nav class="roles" id="roles" aria-label="View as"></nav>
 </div></header>
 <div id="app"></div>
 <div id="toast" class="toast" role="status" hidden></div>
+<script src="data.js"></script>
 <script>
-var S = {
-  role: 'field', ftab: 'today', dtab: 'prints', daily: 'draft',
-  foot: '88', cobble: '0', cores: '1', pipes: 1, spanDone: true,
-  punch: [false, true, false],
-  selDaily: 'a', dstatus: { a: 'submitted', b: 'submitted', c: 'submitted' },
-  selCrew: 'a', paid: { a: false, b: false, c: false },
-  bill: [true, true, true, true, true], sent: false
-};
-var ROLES = [['field', 'Field crew'], ['manager', 'Manager'], ['owner', 'Owner'], ['billing', 'Billing']];
-var COMPANY = 'Demo Fiber Co.';
+var D = window.DEMO, DAY = 864e5;
+function md(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); return x; }
+var TODAY = md(new Date());
+var REAL_LAST = md(new Date(2026, 10, 25));
+/* the data runs to Wed Nov 25; shift it forward in whole weeks so it always looks current */
+var SHIFT = Math.max(0, Math.floor((TODAY - REAL_LAST) / (7 * DAY))) * 7;
+function sd(s) { var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + SHIFT); return d; }
+function ts(s) { return s ? new Date(new Date('2026-' + s + ':00Z').getTime() + SHIFT * DAY) : null; }
+var LAST = sd('2026-11-25');
+function fd(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+function fs(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
 function money(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+function num(n) { return Math.round(n).toLocaleString('en-US'); }
 function pr(b) { return 'aria-pressed="' + (b ? 'true' : 'false') + '"'; }
-var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h10"/><path d="M14 8l4 4-4 4"/></svg>';
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+/* ---------- decode the dataset ---------- */
+var CREW = ['Crew A', 'Crew B', 'Crew C', 'Crew D'];
+var JOBS = D.jobs.map(function (j, i) {
+  j.i = i; j.crew = CREW[i]; j.label = 'Job ' + j.id + ' · ' + j.name;
+  j.runs = D.runs[i].split(';').map(function (r, k) {
+    var c = r.indexOf(':'), head = r.slice(0, c), at = head.indexOf('@');
+    var paths = r.slice(c + 1).split('|').map(function (p) {
+      var v = p.split(',').map(Number), pts = [[v[0], v[1]]];
+      for (var q = 2; q < v.length; q += 2) { var l = pts[pts.length - 1]; pts.push([l[0] + v[q], l[1] + v[q + 1]]); }
+      return pts;
+    });
+    var sx = 0, sy = 0, n = 0;
+    paths.forEach(function (p) { p.forEach(function (q) { sx += q[0]; sy += q[1]; n++; }); });
+    return { n: k + 1, st: head[0], ft: +(at > -1 ? head.slice(1, at) : head.slice(1)), d: at > -1 ? sd('2026-' + head.slice(at + 1)) : null, paths: paths, cx: sx / n, cy: sy / n };
+  });
+  return j;
+});
+function jobById(id) { return JOBS.filter(function (j) { return j.id === id; })[0]; }
+var TICKETS = D.tickets.map(function (t) {
+  var us = [];
+  for (var i = 0; i < t[5].length; i += 2) us.push([D.ut[+t[5][i]], D.resp[+t[5][i + 1]]]);
+  var exp = new Date(LAST.getTime() + t[3] * DAY), left = Math.round((exp - TODAY) / DAY);
+  var st = left < 0 ? 'Expired' : t[2];
+  return { job: t[0], num: t[1], st: st, exp: exp, left: left, r: t[4], us: us };
+});
+var TCOL = { 'Clear': '#16A34A', 'Clear-Standby': '#0D9488', 'Pending': '#D97706', 'Not Past Start': '#6B7280', 'Expired': '#DC2626' };
+var PHONE = { 'Gas': '555-0110', 'Power': '555-0121', 'Water': '555-0132', 'Sewer': '555-0143', 'Telecom': '555-0154', 'Cable TV': '555-0165', 'Storm': '555-0176' };
+var RESTO = D.resto.map(function (g, i) {
+  var hard = g[2] !== 'S', at = ts(g[4]), done = g[1] !== 'Open';
+  return { n: 'R-' + (4100 + i), job: g[0], st: g[1], hard: hard, ty: g[2] === 'S' ? 'Soft' : g[2] === 'A' ? 'Hard (asphalt)' : 'Hard (concrete)', at: at,
+    due: new Date(at.getTime() + (hard ? 14 : 2) * DAY), done: done, x: g[8], y: g[9], desc: g[10], flag: g[11], near: g[12] };
+});
+var CALLS = D.calls.map(function (c) {
+  var wd = c[6] != null ? c[6] : c[4], wm = c[7] != null ? c[7] : c[5];
+  return { job: c[0], date: sd(c[1]), key: c[1], pD: c[2], pM: c[3], sD: c[4], sM: c[5], eD: c[6], eM: c[7], wD: wd, wM: wm, ft: c[8], cob: c[9], goal: c[10], am: c[11], pm: c[12] };
+});
+var CALLDATES = CALLS.map(function (c) { return c.key; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+var MNAME = function (m) { return (m[0] === 'D' ? 'Drill ' : 'Missile ') + m.slice(1); };
+
+/* ---------- state ---------- */
+var S = {
+  role: 'field', otab: 'today', ftab: 'today', dtab: 'prints', job: '101', mapSel: null, mapHits: null, tFilter: 'all',
+  daily: 'draft', pipes: 2, spanDone: true, restoDone: {}, called: {}, selDaily: null, dstat: {}, paid: {}, sent: false, billJob: '101', sheet: null,
+  week: JSON.parse(JSON.stringify(D.plan)), street: {}
+};
+var ROLES = [['field', 'Field crew'], ['office', 'Office'], ['owner', 'Owner'], ['billing', 'Billing']];
+var OTABS = [['today', 'Today'], ['dailies', 'Dailies'], ['crews', 'Crews'], ['locates', 'Locates'], ['runway', 'Runway'], ['resto', 'Restoration'], ['street', 'Street sheet'], ['prints', 'Prints']];
 var toastTimer;
-function toast(msg) {
-  var t = document.getElementById('toast');
-  t.textContent = msg; t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2800); }
+
+/* ---------- shared calculations ---------- */
+function restoState(r) {
+  if (r.done || S.restoDone[r.n]) return ['Done', 'p-gray', 9];
+  var now = Date.now(), left = r.due - now;
+  if (left < 0) return ['Overdue ' + Math.ceil(-left / DAY) + 'd', 'p-bad', 0];
+  if (r.hard && now - r.at > 7 * DAY && !S.called[r.n]) return ['Call-in late', 'p-bad', 1];
+  if ((!r.hard && left < 12 * 3600e3) || (r.hard && left < 3 * DAY)) return ['Due ' + (left < DAY ? Math.round(left / 3600e3) + 'h' : Math.ceil(left / DAY) + 'd'), 'p-wait', 2];
+  return [(left < DAY ? Math.round(left / 3600e3) + 'h' : Math.ceil(left / DAY) + 'd') + ' left', 'p-ok', 3];
+}
+function inRect(x, y, r) { return x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]; }
+function runway(job) {
+  var clear = 0, soon = 0, tk = TICKETS.filter(function (t) { return t.job === job.id && (t.st === 'Clear' || t.st === 'Clear-Standby'); });
+  job.runs.forEach(function (r) {
+    if (r.st !== 'N') return;
+    var hits = tk.filter(function (t) { return inRect(r.cx, r.cy, t.r); });
+    if (hits.length) { clear += r.ft; if (hits.every(function (t) { return t.left <= 2; })) soon += r.ft; }
+  });
+  var mach = Object.keys(S.week).filter(function (m) { return S.week[m] === job.id; }).length;
+  var days = mach ? clear / (mach * 200) : 0;
+  var placed = 0, total = 0;
+  job.runs.forEach(function (r) { if (r.st !== 'R') { total += r.ft; if (r.st === 'P') placed += r.ft; } });
+  return { clear: clear, soon: soon, mach: mach, days: days, placed: placed, total: total };
+}
+function callsOn(key) { return CALLS.filter(function (c) { return c.key === key; }); }
+function lastKey() { return CALLDATES[CALLDATES.length - 1]; }
+function weekPlaced(job) {
+  var from = new Date(LAST.getTime() - 6 * DAY);
+  return job.runs.filter(function (r) { return r.st === 'P' && r.d && r.d >= from && r.d <= LAST; });
 }
 
-/* ---------- Field (phone) ---------- */
+/* ---------- map ---------- */
+function mapSvg(job, o) {
+  o = o || {};
+  var vb = o.vb || [0, 0, job.w, job.h], h = o.h || 460, s = '';
+  if (o.sheets) D.sheets.filter(function (x) { return x[0] === job.id; }).forEach(function (x) {
+    s += '<rect x="' + x[2] + '" y="' + x[3] + '" width="' + x[4] + '" height="' + x[5] + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>' +
+      '<text x="' + (x[2] + 4) + '" y="' + (x[3] + 12) + '" font-size="10" fill="#64748B">' + x[1] + '</text>';
+  });
+  if (o.tickets) TICKETS.filter(function (t) { return t.job === job.id && (S.tFilter === 'all' || t.st === S.tFilter); }).forEach(function (t) {
+    var c = TCOL[t.st], sel = S.mapSel === t.num;
+    s += '<rect data-a="ticket" data-v="' + t.num + '" x="' + t.r[0] + '" y="' + t.r[1] + '" width="' + t.r[2] + '" height="' + t.r[3] + '" fill="' + c + '" fill-opacity="' + (sel ? .32 : .13) + '" stroke="' + c + '" stroke-width="' + (sel ? 3 : 1.2) + '" vector-effect="non-scaling-stroke" style="cursor:pointer"><title>Ticket ' + t.num + ' · ' + t.st + '</title></rect>';
+  });
+  job.runs.forEach(function (r) {
+    var c = r.st === 'P' ? '#CA8A04' : r.st === 'R' ? '#DC2626' : '#7C3AED';
+    r.paths.forEach(function (p) {
+      s += '<path d="M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join('L') + '" fill="none" stroke="' + c + '" stroke-width="2.6" stroke-linecap="round" ' + (r.st === 'R' ? 'stroke-dasharray="5 4" ' : '') + 'vector-effect="non-scaling-stroke" pointer-events="none"/>';
+    });
+  });
+  if (o.resto) RESTO.filter(function (r) { return r.job === job.id; }).forEach(function (r) {
+    var st = restoState(r), c = { 'p-bad': '#DC2626', 'p-wait': '#D97706', 'p-ok': '#16A34A', 'p-gray': '#9CA3AF' }[st[1]];
+    s += r.hard ? '<rect x="' + (r.x - 4) + '" y="' + (r.y - 4) + '" width="8" height="8" fill="' + c + '" stroke="#fff"><title>' + r.n + ' · ' + r.ty + ' · ' + st[0] + '</title></rect>'
+      : '<circle cx="' + r.x + '" cy="' + r.y + '" r="4.5" fill="' + c + '" stroke="#fff"><title>' + r.n + ' · Soft · ' + st[0] + '</title></circle>';
+  });
+  if (o.pin) s += '<circle cx="' + o.pin[0] + '" cy="' + o.pin[1] + '" r="6" fill="#1D4ED8" stroke="#fff" stroke-width="2"/>';
+  return '<svg class="map" data-a="mapclick" data-v="' + job.id + '" viewBox="' + vb.join(' ') + '" style="height:' + h + 'px" role="img" aria-label="Map of ' + job.label + '"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#F8FAF7"/>' + s + '</svg>';
+}
+function legendRuns() { return '<div class="legend"><span><i style="background:#CA8A04"></i>Conduit placed</span><span><i style="background:#7C3AED"></i>Not placed yet</span><span><i style="background:#DC2626"></i>Rejected</span></div>'; }
+function jobChips(cur, act) {
+  return '<div class="chips" role="group" aria-label="Job">' + JOBS.map(function (j) { return '<button data-a="' + act + '" data-v="' + j.id + '" ' + pr(cur === j.id) + '>' + j.label + '</button>'; }).join('') + '</div>';
+}
+
+/* ---------- field (phone) ---------- */
+var FJOB = JOBS[0];
+function nextRuns() {
+  var placed = FJOB.runs.filter(function (r) { return r.st === 'P' && r.d && +r.d === +LAST; });
+  var cx = 0, cy = 0; placed.forEach(function (r) { cx += r.cx; cy += r.cy; }); cx /= placed.length || 1; cy /= placed.length || 1;
+  return FJOB.runs.filter(function (r) { return r.st === 'N'; }).sort(function (a, b) { return Math.hypot(a.cx - cx, a.cy - cy) - Math.hypot(b.cx - cx, b.cy - cy); }).slice(0, 3);
+}
 function phoneNav() {
-  return '<nav class="ph-nav" aria-label="Field menu">' +
-    [['today', 'Today'], ['log', 'Log'], ['docs', 'Prints']].map(function (t) {
-      return '<button data-a="ftab" data-v="' + t[0] + '" ' + pr(S.ftab === t[0]) + '>' + t[1] + '</button>';
-    }).join('') + '</nav>';
-}
-function stat(l, v, c) {
-  return '<div style="flex:1"><div style="font-size:12px;color:#4B5563">' + l + '</div><div style="font-size:20px;font-weight:700;color:' + (c || '#16202A') + '">' + v + '</div></div>';
-}
-function spanItem(name, meta, right, kind) {
-  var icon = kind === 'ok' ? '<div class="ico" style="background:#DCFCE7">' + CHECK + '</div>' :
-    kind === 'hot' ? '<div class="ico" style="background:#FFEDD5">' + ARROW + '</div>' : '<div class="ico"></div>';
-  var rc = kind === 'ok' ? '#15803D' : kind === 'hot' ? '#C2410C' : '#4B5563';
-  return '<button class="item' + (kind === 'hot' ? ' hot' : '') + '" data-a="ftab" data-v="log">' + icon +
-    '<span style="flex:1"><span style="display:block;font-weight:600">' + name + '</span><span style="display:block;font-size:13px;color:#4B5563">' + meta + '</span></span>' +
-    '<span style="font-size:12px;font-weight:600;color:' + rc + '">' + right + '</span></button>';
+  return '<nav class="ph-nav" aria-label="Field menu">' + [['today', 'Today'], ['log', 'Log'], ['docs', 'Job files']].map(function (t) {
+    return '<button data-a="ftab" data-v="' + t[0] + '" ' + pr(S.ftab === t[0]) + '>' + t[1] + '</button>'; }).join('') + '</nav>';
 }
 function fieldToday() {
-  var pill = S.daily === 'draft' ? '<span class="pill p-wait">Daily: draft</span>' : '<span class="pill p-ok">Daily: submitted</span>';
-  return '<div class="ph-head">' +
-    '<div style="display:flex;justify-content:space-between;font-size:12px;color:#CBD5E1"><span>Crew A · Drill</span><span>Fri, Nov 27</span></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div class="ph-title">Job 101 · Maple Ave</div>' + pill + '</div></div>' +
-    '<div class="ph-main">' +
-    '<div class="card" style="padding:12px 14px;display:flex;gap:10px">' + stat('Planned today', '324 ft') + stat('Logged', '104 ft', '#15803D') + stat('Cores', '2') + '</div>' +
-    '<h2 class="sec">Your work today</h2>' +
-    spanItem('Span 375 · P-7', '104 ft · 2 pipes · done', 'Done', 'ok') +
-    spanItem('Span 376 · P-7', '88 ft design · in progress', 'Log', 'hot') +
-    spanItem('Span 377 · P-8', '132 ft design · 1 pipe', 'Planned', '') +
+  var nr = nextRuns(), last = callsOn(lastKey()).filter(function (c) { return c.job === FJOB.id; })[0];
+  var exp = TICKETS.filter(function (t) { return t.job === FJOB.id && t.st !== 'Expired' && t.left <= 2; }).length;
+  var hardLate = RESTO.filter(function (r) { return r.job === FJOB.id && restoState(r)[2] <= 1; }).length;
+  var items = nr.map(function (r, i) {
+    return '<button class="item' + (i === 0 ? ' hot' : '') + '" data-a="ftab" data-v="log"><div class="ico">' + r.n + '</div><span style="flex:1"><span style="display:block;font-weight:600">Run ' + r.n + '</span><span style="display:block;font-size:13px;color:#4B5563">' + r.ft + ' ft design · not placed</span></span><span style="font-size:12px;font-weight:600;color:' + (i === 0 ? '#C2410C' : '#4B5563') + '">' + (i === 0 ? 'Log' : 'Next') + '</span></button>';
+  }).join('');
+  return '<div class="ph-head"><div style="display:flex;justify-content:space-between;font-size:12px;color:#CBD5E1"><span>' + FJOB.crew + ' · 2 drills, 3 missiles</span><span>' + fd(TODAY) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div class="ph-title">' + FJOB.label + '</div>' + (S.daily === 'draft' ? '<span class="pill p-wait">Daily: draft</span>' : '<span class="pill p-ok">Daily: sent</span>') + '</div></div>' +
+    '<div class="ph-main"><div class="card" style="padding:12px 14px;display:flex;gap:10px">' +
+    stat('Last daily', fs(LAST)) + stat('Footage', num(last ? last.ft : 0) + ' ft', '#15803D') + stat('Cobble', num(last ? last.cob || 0 : 0) + ' ft') + '</div>' +
+    '<h2 class="sec">Next runs to build</h2>' + items +
     '<h2 class="sec">Needs you</h2>' +
-    '<div class="alert a-red">Core on span 362 has no photo. It won\'t bill until it does.</div>' +
-    '<div class="alert a-yel">Locate ticket for P-8 expires tomorrow.</div>' +
-    (S.daily === 'draft'
-      ? '<button class="btn primary" data-a="submitDaily">Submit today\'s daily</button>'
-      : '<div class="alert" style="background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D">Submitted. Your manager approves it next. Switch to the Manager view to see it.</div>') +
+    (exp ? '<div class="alert a-yel">' + exp + ' locate ticket' + (exp > 1 ? 's expire' : ' expires') + ' within 2 days on this job.</div>' : '') +
+    (hardLate ? '<div class="alert a-red">' + hardLate + ' restoration ticket' + (hardLate > 1 ? 's are' : ' is') + ' overdue or late for the city call-in.</div>' : '') +
+    (last && last.am ? '<div class="alert a-blue">Office note: ' + esc(last.am) + '</div>' : '') +
+    (S.daily === 'draft' ? '<button class="btn primary" data-a="submitDaily">Submit today\'s daily</button>' : '<div class="alert" style="background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D">Sent. The office approves it next.</div>') +
     '</div>' + phoneNav();
 }
+function stat(l, v, c) { return '<div style="flex:1"><div style="font-size:12px;color:#4B5563">' + l + '</div><div style="font-size:18px;font-weight:700;color:' + (c || '#16202A') + '">' + v + '</div></div>'; }
 function fieldLog() {
-  var pipes = [1, 2, 3, 4].map(function (n) {
-    return '<button data-a="pipes" data-v="' + n + '" ' + pr(S.pipes === n) + '>' + (n === 4 ? '4+' : n) + '</button>';
-  }).join('');
-  return '<div class="ph-head"><button class="back" data-a="ftab" data-v="today">‹ Today</button>' +
-    '<div class="ph-title">Span 376 · P-7</div><div style="font-size:13px;color:#CBD5E1">Job 101 · 88 ft design · MH-41 to HH-42</div></div>' +
-    '<div class="ph-main">' +
-    '<figure style="margin:0" class="card"><svg width="100%" height="96" viewBox="0 0 340 96" role="img" aria-label="Print sheet P-7 with span 376 between two structures and one core photo pin">' +
-    '<rect width="340" height="96" fill="#F8FAF7"/><path d="M0 70 H340" stroke="#CBD5E1" stroke-width="10"/><path d="M40 46 L300 46" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>' +
-    '<rect x="28" y="36" width="20" height="20" fill="#16202A"/><rect x="292" y="36" width="20" height="20" fill="#16202A"/><circle cx="170" cy="46" r="9" fill="#1D4ED8"/>' +
-    '<text x="20" y="28" font-size="11" fill="#4B5563" font-family="Inter">MH-41</text><text x="284" y="28" font-size="11" fill="#4B5563" font-family="Inter">HH-42</text><text x="152" y="88" font-size="11" fill="#4B5563" font-family="Inter">core #1</text></svg>' +
-    '<figcaption style="font-size:12px;color:#4B5563;padding-top:6px">Sheet P-7 · tap the line to pin a photo</figcaption></figure>' +
-    '<div class="card col" style="padding:12px 14px">' +
-    '<div style="display:flex;gap:10px"><label class="f">Bore footage (ft)<input data-k="foot" inputmode="decimal" value="' + S.foot + '"></label>' +
-    '<label class="f">Cobble (ft)<input data-k="cobble" inputmode="decimal" value="' + S.cobble + '"></label></div>' +
-    '<div class="col" style="gap:6px"><div style="font-size:13px;font-weight:600">Pipes in the ground</div><div class="seg" role="group" aria-label="Pipes" style="grid-template-columns:repeat(4,1fr)">' + pipes + '</div></div>' +
-    '<label class="f">Core holes<input data-k="cores" inputmode="numeric" value="' + S.cores + '"></label></div>' +
-    '<div class="col" style="gap:8px"><div style="font-size:13px;font-weight:600">Photos (GPS and span saved)</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="photo">Core #1 · GPS ✓</div><div class="photo" style="background:#475569">Bore pit</div>' +
-    '<button class="photo" data-a="toast" data-v="On a phone this opens the camera. The photo saves with GPS and the span." style="background:#fff;border:2px dashed #94A3B8;color:#16202A;font-size:13px;font-weight:600;justify-content:center;align-items:center;cursor:pointer">+ Add photo</button></div></div>' +
-    '<label class="card" style="padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" class="chk" data-a="spanDone" ' + (S.spanDone ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">Span finished end to end</label>' +
-    '<div style="font-size:12px;color:#4B5563;margin-top:-6px">Partial runs stay open and don\'t bill until they\'re finished.</div>' +
-    '<div style="display:flex;gap:8px"><button class="btn" style="flex:1" data-a="toast" data-v="Put on hold. The office sees why.">Put on hold</button>' +
-    '<button class="btn primary" style="flex:2" data-a="saveSpan">Save to today\'s daily</button></div>' +
-    '</div>' + phoneNav();
+  var r = nextRuns()[0];
+  var pipes = [1, 2, 3, 4].map(function (n) { return '<button data-a="pipes" data-v="' + n + '" ' + pr(S.pipes === n) + '>' + (n === 4 ? '4+' : n) + '</button>'; }).join('');
+  var pad = 30, b = [1e9, 1e9, -1e9, -1e9];
+  r.paths.forEach(function (p) { p.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); });
+  var vb = [b[0] - pad, b[1] - pad, b[2] - b[0] + 2 * pad, b[3] - b[1] + 2 * pad];
+  return '<div class="ph-head"><button class="back" data-a="ftab" data-v="today">‹ Today</button><div class="ph-title">Run ' + r.n + '</div><div style="font-size:13px;color:#CBD5E1">' + FJOB.label + ' · ' + r.ft + ' ft design</div></div>' +
+    '<div class="ph-main">' + mapSvg(FJOB, { vb: vb, h: 150, pin: [r.cx, r.cy] }) +
+    '<div class="card col" style="padding:12px 14px"><div style="display:flex;gap:10px"><label class="f">Bore (ft)<input inputmode="decimal" value="' + r.ft + '"></label><label class="f">Of that, cobble (ft)<input inputmode="decimal" value="0"></label></div>' +
+    '<div class="col" style="gap:6px"><div style="font-size:13px;font-weight:600">Pipes</div><div class="seg" role="group" aria-label="Pipes" style="grid-template-columns:repeat(4,1fr)">' + pipes + '</div></div>' +
+    '<div style="display:flex;gap:10px"><label class="f">Potholes / cores<input inputmode="numeric" value="2"></label><label class="f">Handholes set<input inputmode="numeric" value="0"></label></div></div>' +
+    '<button class="btn" style="border:2px dashed #94A3B8;font-weight:600" data-a="toast" data-v="On a phone this opens the camera. Each photo saves with GPS and the run.">+ Add photos</button>' +
+    '<label class="card" style="padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" class="chk" data-a="spanDone" ' + (S.spanDone ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">Run finished end to end</label>' +
+    '<div style="display:flex;gap:8px"><button class="btn" style="flex:1" data-a="toast" data-v="Put on hold. The office sees why.">Hold</button><button class="btn primary" style="flex:2" data-a="saveRun">Save to today\'s daily</button></div></div>' + phoneNav();
 }
 function fieldDocs() {
-  var tabs = [['prints', 'Prints'], ['locates', 'Locates'], ['punch', 'Punch list']].map(function (t) {
-    return '<button data-a="dtab" data-v="' + t[0] + '" ' + pr(S.dtab === t[0]) + ' style="font-size:14px">' + t[1] + '</button>';
-  }).join('');
+  var tabs = [['prints', 'Prints'], ['locates', 'Locates'], ['resto', 'Restoration']].map(function (t) { return '<button data-a="dtab" data-v="' + t[0] + '" ' + pr(S.dtab === t[0]) + '>' + t[1] + '</button>'; }).join('');
   var body = '';
   if (S.dtab === 'prints') {
-    body = '<button class="btn" style="border:2px dashed #94A3B8;font-weight:600" data-a="toast" data-v="Pick a PDF from your phone or email. It files under this job.">+ Upload a PDF the office sent you</button>' +
-      [['Job 101 permit set', 'Sheets P-1 to P-12 · Nov 19', 'Print'], ['P-7 redline v2', 'Spans 374–378 · Nov 26', 'Redline'], ['Traffic control plan', 'Maple Ave closure · Nov 20', 'Permit'], ['Pothole sheet P-8', 'Gas and water crossings · Nov 25', 'Print']].map(function (d) {
-        return '<div class="item" style="cursor:default"><div class="ico" style="width:38px;height:46px;border-radius:6px;background:#FEE2E2;color:#991B1B;font-size:11px;font-weight:700">PDF</div>' +
-          '<span style="flex:1;min-width:0"><span style="display:block;font-weight:600">' + d[0] + '</span><span style="display:block;font-size:12px;color:#4B5563">' + d[1] + '</span></span><span style="font-size:12px;font-weight:600;color:#4B5563">' + d[2] + '</span></div>';
+    body = '<button class="btn" style="border:2px dashed #94A3B8;font-weight:600" data-a="toast" data-v="Pick a PDF from your phone or email. It files under this job.">+ Upload a PDF</button>' +
+      D.sheets.filter(function (x) { return x[0] === FJOB.id; }).map(function (x) {
+        return '<div class="item" style="cursor:default"><div class="ico" style="background:#FEE2E2;color:#991B1B">PDF</div><span style="flex:1"><span style="display:block;font-weight:600">Sheet ' + x[1] + '</span><span style="display:block;font-size:12px;color:#4B5563">' + x[6] + ' runs</span></span></div>';
       }).join('');
   } else if (S.dtab === 'locates') {
-    body = [['26-114820', 'P-7 · Maple Ave, 100–300 block', 'Good through Dec 4', 'Active', 'p-ok'], ['26-114821', 'P-8 · 3rd Ave to Pine St', 'Expires tomorrow, Nov 28', 'Expiring', 'p-wait'], ['26-109377', 'P-5 · Elm St', 'Expired Nov 21', 'Expired', 'p-bad']].map(function (l) {
-      return '<div class="card col" style="padding:12px 14px;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Ticket ' + l[0] + '</strong><span class="pill ' + l[4] + '">' + l[3] + '</span></div>' +
-        '<div style="font-size:13px;color:#4B5563">' + l[1] + '</div><div style="font-size:12px;color:#4B5563">' + l[2] + '</div></div>';
-    }).join('') + '<div style="font-size:12px;color:#4B5563">Spans on an expired ticket can\'t be logged until it\'s renewed.</div>';
+    body = TICKETS.filter(function (t) { return t.job === FJOB.id; }).sort(function (a, b) { return a.left - b.left; }).map(function (t) {
+      return '<div class="card col" style="padding:12px 14px;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Ticket ' + t.num + '</strong><span class="pill" style="background:' + TCOL[t.st] + '22;color:' + TCOL[t.st] + '">' + t.st + '</span></div><div style="font-size:12px;color:#4B5563">' + (t.left < 0 ? 'Expired ' + (-t.left) + ' days ago' : 'Expires in ' + t.left + ' days') + ' · ' + t.us.length + ' utilities</div></div>';
+    }).join('');
   } else {
-    body = [['Re-seed lawn at 120 Maple Ave', 'Span 371 · restoration'], ['Lid flush on HH-38', 'Span 368 · from walk on Nov 24'], ['Clean spoils off sidewalk', 'Span 375 · bore pit']].map(function (p, i) {
-      return '<label class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="chk" data-a="punch" data-v="' + i + '" ' + (S.punch[i] ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">' +
-        '<span><span style="display:block;font-weight:600;font-size:15px">' + p[0] + '</span><span style="display:block;font-size:12px;color:#4B5563">' + p[1] + '</span></span></label>';
-    }).join('') + '<button class="btn sm" data-a="toast" data-v="Snap a photo, add a note, and it shows on the print.">+ Add punch item with photo</button>';
+    body = RESTO.filter(function (r) { return r.job === FJOB.id && !r.done; }).sort(function (a, b) { return restoState(a)[2] - restoState(b)[2]; }).map(function (r) {
+      var st = restoState(r);
+      return '<label class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="chk" data-a="restoDone" data-v="' + r.n + '" ' + (S.restoDone[r.n] ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">' +
+        '<span style="flex:1"><span style="display:block;font-weight:600">' + esc(r.desc) + '</span><span style="display:block;font-size:12px;color:#4B5563">' + r.ty + ' · near Run ' + r.near + '</span></span><span class="pill ' + st[1] + '">' + st[0] + '</span></label>';
+    }).join('');
   }
-  return '<div class="ph-head"><div style="font-size:12px;color:#CBD5E1">Job 101 · Maple Ave</div><div class="ph-title">Prints, locates, punch</div></div>' +
-    '<div class="seg" role="tablist" style="grid-template-columns:repeat(3,1fr);padding:12px 16px 0">' + tabs + '</div>' +
-    '<div class="ph-main">' + body + '</div>' + phoneNav();
-}
-function fieldView() {
-  var inner = S.ftab === 'log' ? fieldLog() : S.ftab === 'docs' ? fieldDocs() : fieldToday();
-  return '<div class="stage"><div class="phone">' + inner + '</div></div>';
+  return '<div class="ph-head"><div style="font-size:12px;color:#CBD5E1">' + FJOB.label + '</div><div class="ph-title">Job files</div></div><div class="seg" style="grid-template-columns:repeat(3,1fr);padding:12px 16px 0">' + tabs + '</div><div class="ph-main">' + body + '</div>' + phoneNav();
 }
 
-/* ---------- Manager ---------- */
-var DAILIES = [
-  { id: 'a', crew: 'Crew A', job: 'Job 101 · Maple Ave', date: 'Fri, Nov 27', time: '4:42 pm', summary: '104 ft bore · 2 cores · 5 photos', flag: '',
-    lines: [['Span 375 · P-7', 'Bore, 2 pipes', '104 ft', 'Yes', '3'], ['Span 375 · P-7', 'Core hole', '2', 'Yes', '2']] },
-  { id: 'b', crew: 'Crew B', job: 'Job 102 · Cedar St', date: 'Fri, Nov 27', time: '5:10 pm', summary: '212 ft bore · 3 cores', flag: 'Core #3 has no photo',
-    lines: [['Span 412 · P-2', 'Bore, 1 pipe', '128 ft', 'Yes', '2'], ['Span 413 · P-2', 'Bore, 1 pipe', '84 ft', 'No, partial', '1'], ['Span 412 · P-2', 'Core hole', '3', 'Yes', '2 of 3']] },
-  { id: 'c', crew: 'Crew C', job: 'Job 101 · Restoration', date: 'Thu, Nov 26', time: '3:55 pm', summary: '3 restorations · 6 photos', flag: '',
-    lines: [['Span 368 · P-6', 'Sidewalk panel', '2', 'Yes', '4'], ['Span 371 · P-6', 'Lawn restore', '1', 'Yes', '2']] }
-];
-var DLABEL = { submitted: ['Waiting', 'p-wait'], approved: ['Approved', 'p-ok'], rejected: ['Sent back', 'p-bad'] };
-function managerView() {
-  var st = S.dstatus;
-  var waiting = Object.keys(st).filter(function (k) { return st[k] === 'submitted'; }).length;
-  var approved = Object.keys(st).filter(function (k) { return st[k] === 'approved'; }).length;
-  var queue = DAILIES.map(function (d) {
-    var l = DLABEL[st[d.id]];
-    return '<button class="qcard" data-a="selDaily" data-v="' + d.id + '" ' + pr(S.selDaily === d.id) + '>' +
-      '<span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:15px">' + d.crew + ' · ' + d.job + '</strong><span class="pill ' + l[1] + '">' + l[0] + '</span></span>' +
-      '<span style="font-size:13px;color:#4B5563">' + d.date + ' · ' + d.summary + '</span>' +
-      (d.flag ? '<span style="font-size:13px;color:#991B1B;font-weight:600">' + d.flag + '</span>' : '') + '</button>';
+/* ---------- office tabs ---------- */
+function officeToday() {
+  var lk = lastKey(), last = callsOn(lk);
+  var exp2 = TICKETS.filter(function (t) { return t.st !== 'Expired' && t.left <= 2; });
+  var openR = RESTO.filter(function (r) { return restoState(r)[2] < 9; }), late = openR.filter(function (r) { return restoState(r)[2] <= 1; });
+  var missing = JOBS.filter(function (j) { return !last.some(function (c) { return c.job === j.id; }); });
+  var prod = JOBS.map(function (j) {
+    var c = last.filter(function (x) { return x.job === j.id; })[0], rw = runway(j);
+    var col = rw.days < 5 ? 'p-bad' : rw.days < 10 ? 'p-wait' : 'p-ok';
+    return '<tr><td style="font-weight:600">' + j.label + '</td><td>' + j.crew + '</td><td class="num">' + (c && c.ft != null ? num(c.ft) + ' ft' : '<span class="pill p-wait">No daily</span>') + '</td><td class="num">' + (c ? (c.wD + c.wM) : '–') + '</td><td><span class="pill ' + col + '">' + rw.days.toFixed(1) + ' days</span></td><td class="wrapc" style="color:#4B5563">' + esc(c ? (c.pm || c.am || '') : '') + '</td></tr>';
   }).join('');
-  var d = DAILIES.filter(function (x) { return x.id === S.selDaily; })[0];
-  var s = st[d.id]; var l = DLABEL[s];
-  var rows = d.lines.map(function (r) {
-    var bad = r[4].indexOf('of') > -1;
-    return '<tr><td style="font-weight:600">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td' + (bad ? ' style="color:#991B1B;font-weight:700"' : '') + '>' + r[4] + '</td></tr>';
+  return '<div><h1>Good morning</h1><div class="sub">' + fd(TODAY) + ' · last workday ' + fd(sd(lk)) + '. Real daily-call, map and restoration data from four jobs; names, places and ticket numbers replaced.</div></div>' +
+    '<section class="kpis"><div class="card"><div class="kl">Locates expiring in 2 days</div><div class="kv" style="color:' + (exp2.length ? '#B45309' : '#16202A') + '">' + exp2.length + '</div></div>' +
+    '<div class="card"><div class="kl">Restoration open</div><div class="kv">' + openR.length + '</div><div style="font-size:12px;color:#991B1B">' + late.length + ' overdue or call-in late</div></div>' +
+    '<div class="card"><div class="kl">Footage last workday</div><div class="kv">' + num(last.reduce(function (a, c) { return a + (c.ft || 0); }, 0)) + ' ft</div></div>' +
+    '<div class="card"><div class="kl">Still waiting on dailies</div><div class="kv">' + missing.length + '</div><div style="font-size:12px;color:#4B5563">' + missing.map(function (j) { return j.crew; }).join(', ') + '</div></div></section>' +
+    '<section class="card col"><h2>Jobs</h2><div class="tbl"><table><thead><tr><th>Job</th><th>Crew</th><th class="num">Last daily</th><th class="num">Machines</th><th>Clear runway</th><th>Note</th></tr></thead><tbody>' + prod + '</tbody></table></div></section>' +
+    '<section class="card col"><h2>Locates expiring soon</h2>' + (exp2.length ? '<div class="tbl"><table><thead><tr><th>Ticket</th><th>Job</th><th>Status</th><th>Expires</th></tr></thead><tbody>' + exp2.map(function (t) { return '<tr><td><button class="link" data-a="openTicket" data-v="' + t.num + '">' + t.num + '</button></td><td>' + jobById(t.job).label + '</td><td>' + t.st + '</td><td>' + (t.left === 0 ? 'Today' : 'In ' + t.left + ' days') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="sub">None.</div>') + '</section>';
+}
+function officeDailies() {
+  var lk = lastKey(), q = callsOn(lk);
+  if (!S.selDaily) S.selDaily = q[0].job;
+  var queue = q.map(function (c) {
+    var j = jobById(c.job), st = S.dstat[c.job] || 'submitted', l = { submitted: ['Waiting', 'p-wait'], approved: ['Approved', 'p-ok'], rejected: ['Sent back', 'p-bad'] }[st];
+    return '<button class="qcard" data-a="selDaily" data-v="' + c.job + '" ' + pr(S.selDaily === c.job) + '><span style="display:flex;justify-content:space-between;gap:8px"><strong>' + j.crew + ' · ' + j.label + '</strong><span class="pill ' + l[1] + '">' + l[0] + '</span></span><span style="color:#4B5563;font-size:13px">' + fd(c.date) + ' · ' + num(c.ft || 0) + ' ft · ' + c.wD + ' drills, ' + c.wM + ' missiles</span>' + (c.am ? '<span style="font-size:13px;color:#92400E">' + esc(c.am) + '</span>' : '') + '</button>';
   }).join('');
-  var actions = s === 'submitted'
-    ? '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn go" data-a="dstatus" data-v="approved">Approve daily</button><button class="btn" data-a="dstatus" data-v="rejected">Send back to crew</button></div>'
-    : '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div style="font-size:14px;color:#4B5563">' +
-      (s === 'approved' ? 'Approved. The crew can no longer edit it, and its lines are ready for billing and crew pay.' : 'Sent back. The crew sees your note and can fix and resubmit.') +
-      '</div><button class="btn sm" data-a="dstatus" data-v="submitted">Undo (demo only)</button></div>';
-  var photos = ['Core #1 · GPS ✓', 'Core #2 · GPS ✓', 'Bore pit', 'Pothole · gas'].map(function (p, i) {
-    return '<div class="photo" style="height:96px;font-size:12px;padding:8px;background:' + ['#334155', '#475569', '#3F4C5A', '#55606C'][i] + '">' + p + '</div>';
+  var c = q.filter(function (x) { return x.job === S.selDaily; })[0], j = jobById(c.job), st = S.dstat[c.job] || 'submitted';
+  var mach = c.wD + c.wM, per = mach ? (c.ft || 0) / mach : 0;
+  var runs = j.runs.filter(function (r) { return r.st === 'P' && r.d && +r.d === +c.date; });
+  var lines = [['Bore', num(c.ft || 0) + ' ft'], ['Of that, cobble', num(c.cob || 0) + ' ft'], ['Drills worked', c.wD + ' of ' + c.pD + ' planned'], ['Missiles worked', c.wM + ' of ' + c.pM + ' planned'], ['Feet per machine', num(per) + ' ft (goal 200)']];
+  var actions = st === 'submitted' ? '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn go" data-a="dstat" data-v="approved">Approve daily</button><button class="btn" data-a="dstat" data-v="rejected">Send back</button></div>'
+    : '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="sub">' + (st === 'approved' ? 'Approved and locked for the crew. Its runs flow to billing and crew pay.' : 'Sent back to the crew with your note.') + '</span><button class="btn sm" data-a="dstat" data-v="submitted">Undo (demo)</button></div>';
+  // production grid: last 10 call dates x jobs
+  var keys = CALLDATES.slice(-10);
+  var grid = JOBS.map(function (jj) {
+    return '<tr><td style="font-weight:600">' + jj.label + '</td>' + keys.map(function (k) {
+      var x = CALLS.filter(function (y) { return y.key === k && y.job === jj.id; })[0];
+      if (!x || x.ft == null) return '<td class="num g-z">–</td>';
+      var m = x.wD + x.wM, pct = m ? x.ft / (m * 200) : 0, cls = !x.ft ? 'g-lo' : pct >= 1 ? 'g-ok' : pct >= .6 ? 'g-mid' : 'g-lo';
+      return '<td class="num ' + cls + '" title="' + m + ' machines, ' + Math.round(pct * 100) + '% of goal">' + num(x.ft) + '</td>';
+    }).join('') + '</tr>';
   }).join('');
-  var jobs = [['Job 101 · Maple Ave', 38, '3,420 of 8,900 ft · 41 items open'], ['Job 102 · Cedar St', 12, '860 of 7,150 ft · 63 items open']].map(function (j) {
-    return '<div class="card col" style="gap:8px"><strong>' + j[0] + '</strong><div class="bar"><i style="width:' + j[1] + '%"></i></div><div style="font-size:13px;color:#4B5563">' + j[2] + '</div></div>';
+  return '<div><h1>Dailies</h1><div class="sub">The crews\' real end-of-day numbers. Approve to lock them and send them to billing and pay.</div></div>' +
+    '<div class="row"><section class="col" style="flex:1 1 280px;max-width:420px">' + queue + '</section>' +
+    '<section class="card col grow"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h2>' + j.crew + ' · ' + j.label + '</h2><div class="sub">' + fd(c.date) + '</div></div></div>' +
+    '<div class="tbl"><table><tbody>' + lines.map(function (l) { return '<tr><td style="color:#4B5563">' + l[0] + '</td><td class="num" style="font-weight:700">' + l[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    (c.am || c.pm ? '<div class="alert a-blue">' + (c.am ? 'Morning: ' + esc(c.am) + '<br>' : '') + (c.pm ? 'End of day: ' + esc(c.pm) : '') + '</div>' : '') +
+    '<div><div style="font-size:13px;font-weight:600;color:#4B5563;padding-bottom:6px">Runs marked placed that day (' + runs.length + ')</div><div class="chips">' + (runs.length ? runs.map(function (r) { return '<span class="pill p-gray">Run ' + r.n + ' · ' + r.ft + ' ft</span>'; }).join('') : '<span class="sub">None yet in the map.</span>') + '</div></div>' +
+    '<label class="f">Note to the crew<textarea rows="2">Photos on every core before this bills, please.</textarea></label>' + actions + '</section></div>' +
+    '<section class="card col"><h2>Footage by day</h2><div class="legend"><span><i class="g-ok"></i>At or over goal (200 ft per machine)</span><span><i class="g-mid"></i>60–99%</span><span><i class="g-lo"></i>Under 60% or zero</span></div>' +
+    '<div class="tbl"><table><thead><tr><th>Job</th>' + keys.map(function (k) { return '<th class="num">' + fs(sd(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' + grid + '</tbody></table></div></section>';
+}
+function officeCrews() {
+  var days = [0, 1, 2, 3, 4].map(function (i) { return new Date(LAST.getTime() + (i - 2) * DAY); });
+  var hol = ['11-26', '11-27'];
+  var mach = Object.keys(D.mach).sort(function (a, b) { return a[0] === b[0] ? +a.slice(1) - +b.slice(1) : a < b ? -1 : 1; });
+  var rows = mach.map(function (m) {
+    return '<tr><td style="font-weight:600">' + MNAME(m) + '</td>' + days.map(function (d, i) {
+      var key = (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate();
+      if (!SHIFT && hol.indexOf(key) > -1) return '<td class="g-z">Holiday</td>';
+      var jid = S.week[m];
+      return '<td>' + (jid ? '<span class="pill p-blue">Job ' + jid + '</span>' : '<span class="g-z">Off</span>') + '</td>';
+    }).join('') + '</tr>';
   }).join('');
-  return '<div class="wrap">' +
-    '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between"><div><h1>Dailies to approve</h1>' +
-    '<div class="sub">Approved work is locked for the field and flows to billing and crew pay. Managers don\'t see dollar amounts.</div></div>' +
-    '<div style="display:flex;gap:10px"><div class="card" style="padding:8px 14px"><div class="kl">Waiting</div><div style="font-size:20px;font-weight:700">' + waiting + '</div></div>' +
-    '<div class="card" style="padding:8px 14px"><div class="kl">Approved today</div><div style="font-size:20px;font-weight:700;color:#15803D">' + approved + '</div></div></div></div>' +
-    '<div class="row"><section class="col" style="flex:1 1 300px;max-width:440px" aria-label="Queue">' + queue + '</section>' +
-    '<section class="card col grow" style="gap:16px" aria-label="Daily detail">' +
-    '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start"><div><h2 style="font-size:22px">' + d.crew + ' · ' + d.job + '</h2>' +
-    '<div class="sub">' + d.date + ' · submitted by ' + d.crew + ' lead at ' + d.time + '</div></div><span class="pill ' + l[1] + '">' + l[0] + '</span></div>' +
-    '<div class="tbl"><table><thead><tr><th>Item</th><th>Work</th><th>Qty</th><th>Span finished</th><th>Photos</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="col" style="gap:8px"><div style="font-size:13px;font-weight:600;color:#4B5563">Photo pins on the print</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">' + photos + '</div></div>' +
-    '<label class="f">Note to the crew (shows if you send it back)<textarea rows="2">Need a photo for core #3 before this can bill.</textarea></label>' +
-    actions + '</section></div>' +
-    '<section class="kpis" aria-label="Job progress">' + jobs + '<div class="card col" style="gap:8px"><strong>Locates</strong><div style="font-size:13px;color:#4B5563">1 ticket expires tomorrow (P-8) · 1 expired (P-5)</div></div></section>' +
-    '</div>';
+  var lk = lastKey(), q = callsOn(lk);
+  var chk = q.map(function (c) {
+    var j = jobById(c.job), diff = (c.eD != null && c.eD !== c.sD) || (c.eM != null && c.eM !== c.sM);
+    return '<tr' + (diff ? ' style="background:#FFFBEB"' : '') + '><td style="font-weight:600">' + j.crew + ' · Job ' + j.id + '</td><td class="num">' + c.pD + ' / ' + c.pM + '</td><td class="num">' + c.sD + ' / ' + c.sM + '</td><td class="num">' + (c.eD != null ? c.eD : c.sD) + ' / ' + (c.eM != null ? c.eM : c.sM) + '</td><td class="num">' + num((c.wD + c.wM) * 200) + ' ft</td><td class="num">' + (c.ft != null ? num(c.ft) + ' ft' : '–') + '</td><td class="num">' + (c.ft != null && c.wD + c.wM ? Math.round(c.ft / ((c.wD + c.wM) * 200) * 100) + '%' : '–') + '</td></tr>';
+  }).join('');
+  return '<div><h1>Crews</h1><div class="sub">Real machine make-up and schedule, renamed. Drills and missiles both count as machines.</div></div>' +
+    '<section class="card col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2>Week grid</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="copyWeek">Copy last week</button><button class="btn sm" data-a="clearWeek">Clear week</button></div></div>' +
+    '<div class="tbl"><table><thead><tr><th>Machine</th>' + days.map(function (d) { return '<th>' + fd(d) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+    '<section class="card col"><h2>Check-in and end of day · ' + fd(sd(lk)) + '</h2><div class="sub">Drills / missiles. Amber rows ended the day with a different count than showed up.</div>' +
+    '<div class="tbl"><table><thead><tr><th>Crew</th><th class="num">Planned</th><th class="num">Showed up</th><th class="num">Worked</th><th class="num">Goal</th><th class="num">Footage</th><th class="num">Of goal</th></tr></thead><tbody>' + chk + '</tbody></table></div></section>';
+}
+function officeLocates() {
+  var job = jobById(S.job), tk = TICKETS.filter(function (t) { return t.job === job.id; });
+  var cnt = function (s) { return tk.filter(function (t) { return t.st === s; }).length; };
+  var soon = tk.filter(function (t) { return t.st !== 'Expired' && t.left <= 2; }).length;
+  var filt = ['all', 'Clear', 'Clear-Standby', 'Pending', 'Not Past Start', 'Expired'].map(function (s) { return '<button data-a="tFilter" data-v="' + s + '" ' + pr(S.tFilter === s) + '>' + (s === 'all' ? 'All' : s) + ' <small>' + (s === 'all' ? tk.length : cnt(s)) + '</small></button>'; }).join('');
+  var side = '';
+  if (S.mapHits && S.mapHits.length) {
+    side = '<h2>' + (S.mapHits.length > 1 ? S.mapHits.length + ' tickets cover this spot' : 'Ticket ' + S.mapHits[0].num) + '</h2>' + S.mapHits.map(function (t) {
+      return '<div class="card col" style="padding:12px;gap:6px;' + (S.mapSel === t.num ? 'border:2px solid ' + TCOL[t.st] : '') + '"><div style="display:flex;justify-content:space-between;gap:8px"><button class="link" data-a="ticketOnly" data-v="' + t.num + '">Ticket ' + t.num + '</button><span class="pill" style="background:' + TCOL[t.st] + '22;color:' + TCOL[t.st] + '">' + t.st + '</span></div>' +
+        '<div style="font-size:12px;color:#4B5563">' + (t.left < 0 ? 'Expired ' + (-t.left) + ' days ago' : 'Expires ' + fd(t.exp) + ' (' + t.left + ' days)') + '</div>' +
+        '<table><tbody>' + t.us.map(function (u) { var bad = u[1].indexOf('Not') === 0 || u[1] === 'No Response'; return '<tr><td style="padding:4px 6px 4px 0;font-weight:600">' + u[0] + '</td><td class="wrapc" style="padding:4px 6px;min-width:0;' + (bad ? 'color:#B91C1C' : '') + '">' + u[1] + '</td><td style="padding:4px 0"><a href="tel:' + PHONE[u[0]].replace(/-/g, '') + '" style="color:#1D4ED8;font-size:13px">' + PHONE[u[0]] + '</a></td></tr>'; }).join('') + '</tbody></table></div>';
+    }).join('');
+  } else side = '<h2>Click the map</h2><div class="sub">Click any spot to see every ticket covering it, overlaps included, with each utility\'s answer and phone number.</div>';
+  return '<div><h1>Locates</h1><div class="sub">Tickets drawn over the conduit map. The runs are the real job map, moved and rotated; tickets here are modeled on them for the demo.</div></div>' +
+    jobChips(S.job, 'job') +
+    '<section class="kpis"><div class="card"><div class="kl">Clear</div><div class="kv" style="color:#16A34A">' + (cnt('Clear') + cnt('Clear-Standby')) + '</div></div><div class="card"><div class="kl">Pending</div><div class="kv" style="color:#B45309">' + cnt('Pending') + '</div></div><div class="card"><div class="kl">Expiring in 2 days</div><div class="kv">' + soon + '</div></div><div class="card"><div class="kl">Expired</div><div class="kv" style="color:#DC2626">' + cnt('Expired') + '</div></div></section>' +
+    '<div class="chips" role="group" aria-label="Status filter">' + filt + '</div>' +
+    '<div class="row"><section class="col grow">' + mapSvg(job, { tickets: 1, h: 520 }) + legendRuns() + '</section><section class="col side" style="max-height:600px;overflow:auto">' + side + '</section></div>';
+}
+function officeRunway() {
+  var rows = JOBS.map(function (j) {
+    var r = runway(j), col = r.days < 5 ? 'p-bad' : r.days < 10 ? 'p-wait' : 'p-ok';
+    return '<tr><td style="font-weight:600">' + j.label + '</td><td class="num">' + num(r.total) + ' ft</td><td class="num">' + num(r.placed) + ' ft</td><td><div class="bar" style="width:120px"><i style="width:' + Math.round(r.placed / r.total * 100) + '%"></i></div></td><td class="num">' + num(r.clear) + ' ft</td><td class="num">' + num(r.soon) + ' ft</td><td class="num">' + r.mach + '</td><td><span class="pill ' + col + '">' + r.days.toFixed(1) + ' workdays</span></td></tr>';
+  }).join('');
+  return '<div><h1>Runway</h1><div class="sub">How much buildable footage is left: runs not placed yet that sit under a clear locate ticket, divided by machines × 200 ft a day.</div></div>' +
+    '<section class="card col"><div class="tbl"><table><thead><tr><th>Job</th><th class="num">Design</th><th class="num">Placed</th><th>Progress</th><th class="num">Clear runway</th><th class="num">On tickets expiring ≤2 days</th><th class="num">Machines</th><th>Runway</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="legend"><span><i style="background:#FEE2E2"></i>Under 5 workdays</span><span><i style="background:#FEF3C7"></i>Under 10</span><span><i style="background:#DCFCE7"></i>10 or more</span></div></section>';
+}
+function officeResto() {
+  var all = RESTO.slice().sort(function (a, b) { return restoState(a)[2] - restoState(b)[2] || a.due - b.due; });
+  var open = all.filter(function (r) { return restoState(r)[2] < 9; });
+  var c = function (k) { return open.filter(function (r) { return restoState(r)[2] === k; }).length; };
+  var hardNot = open.filter(function (r) { return r.hard && !S.called[r.n]; }).length;
+  var byJob = JOBS.map(function (j) {
+    var o = open.filter(function (r) { return r.job === j.id; });
+    return '<tr><td style="font-weight:600">' + j.label + '</td><td class="num">' + o.length + '</td><td class="num">' + o.filter(function (r) { return !r.hard; }).length + '</td><td class="num">' + o.filter(function (r) { return r.hard; }).length + '</td><td class="num" style="color:#B91C1C;font-weight:700">' + o.filter(function (r) { return restoState(r)[2] <= 1; }).length + '</td><td class="num">' + RESTO.filter(function (r) { return r.job === j.id && restoState(r)[2] === 9; }).length + '</td></tr>';
+  }).join('');
+  var list = all.filter(function (r) { return r.job === S.job; }).map(function (r) {
+    var st = restoState(r);
+    return '<tr><td style="font-weight:600">' + r.n + '</td><td>' + r.ty + '</td><td class="wrapc">' + esc(r.desc) + (r.flag === 2 ? '<div style="color:#B45309;font-size:12px">Says soft but marked hard: check it</div>' : '') + '</td><td>Run ' + r.near + '</td><td>' + fs(r.at) + '</td><td><span class="pill ' + st[1] + '">' + st[0] + '</span></td><td>' +
+      (r.hard && st[2] < 9 ? '<button class="btn sm" data-a="called" data-v="' + r.n + '" style="' + (S.called[r.n] ? 'background:#DCFCE7;border-color:#86EFAC' : '') + '">' + (S.called[r.n] ? 'Called in ✓' : 'Called in to city') + '</button>' : '') + '</td></tr>';
+  }).join('');
+  return '<div><h1>Restoration</h1><div class="sub">Real restoration tickets with new numbers. Soft surface: 48 hours. Hard surface: 14 days, and the city must be called within 7. Timers run live.</div></div>' +
+    '<section class="kpis"><div class="card"><div class="kl">Open</div><div class="kv">' + open.length + '</div></div><div class="card"><div class="kl">Overdue</div><div class="kv" style="color:#DC2626">' + c(0) + '</div></div><div class="card"><div class="kl">Call-in late</div><div class="kv" style="color:#DC2626">' + c(1) + '</div></div><div class="card"><div class="kl">Due soon</div><div class="kv" style="color:#B45309">' + c(2) + '</div></div><div class="card"><div class="kl">Hard, not called in</div><div class="kv">' + hardNot + '</div></div></section>' +
+    '<section class="card col"><h2>By job</h2><div class="tbl"><table><thead><tr><th>Job</th><th class="num">Open</th><th class="num">Soft</th><th class="num">Hard</th><th class="num">Overdue / late</th><th class="num">Done</th></tr></thead><tbody>' + byJob + '</tbody></table></div></section>' +
+    jobChips(S.job, 'job') +
+    '<div class="row"><section class="col grow"><div class="tbl"><table><thead><tr><th>Ticket</th><th>Surface</th><th>What</th><th>Where</th><th>Entered</th><th>Timer</th><th></th></tr></thead><tbody>' + list + '</tbody></table></div></section>' +
+    '<section class="col side">' + mapSvg(jobById(S.job), { resto: 1, h: 360 }) + '<div class="legend"><span>● Soft</span><span>■ Hard</span><span><i style="background:#DC2626"></i>Overdue</span><span><i style="background:#D97706"></i>Due soon</span><span><i style="background:#16A34A"></i>On time</span><span><i style="background:#9CA3AF"></i>Done</span></div></section></div>';
+}
+function streetDefaults(j) {
+  var c = callsOn(lastKey()).filter(function (x) { return x.job === j.id; })[0];
+  var nr = j.runs.filter(function (r) { return r.st === 'N'; });
+  return S.street[j.id] || (S.street[j.id] = { crew: j.id === '102' ? '08:00' : '07:00', tc: '08:00', area: nr.length ? 'Runs ' + nr[0].n + '–' + nr[Math.min(nr.length - 1, 5)].n : '', sup: j.crew + ' lead', phone: '555-01' + (20 + j.i), trucks: c ? c.wD + ' drill, ' + c.wM + ' missile, vac' : '', tco: 'Sample Traffic Control', notes: c && c.pm ? c.pm : '' });
+}
+function officeStreet() {
+  var next = new Date(TODAY.getTime() + DAY); while (next.getDay() === 0 || next.getDay() === 6) next = new Date(next.getTime() + DAY);
+  var cards = JOBS.map(function (j) {
+    var s = streetDefaults(j);
+    function inp(k, l, w) { return '<label class="f" style="flex:' + (w || 1) + ' 1 140px">' + l + '<input data-st="' + j.id + '|' + k + '" value="' + esc(s[k]) + '"></label>'; }
+    return '<section class="card col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2>' + j.label + ' · ' + j.crew + '</h2><button class="btn sm" data-a="copyStreet" data-v="' + j.id + '">Copy street sheet</button></div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px">' + inp('crew', 'Crew start') + inp('tc', 'Traffic control start') + inp('area', 'Work area', 2) + inp('sup', 'On-site supervisor') + inp('phone', 'Phone') + inp('trucks', 'Equipment', 2) + inp('tco', 'Traffic control company', 2) + inp('notes', 'Notes', 3) + '</div></section>';
+  }).join('');
+  return '<div><h1>Street sheet · ' + fd(next) + '</h1><div class="sub">Tomorrow\'s plan per job. Copy it as text for a message or email. Last entries are kept as the default.</div></div>' + cards;
+}
+function officePrints() {
+  var job = jobById(S.job), sheets = D.sheets.filter(function (x) { return x[0] === job.id; });
+  var rows = sheets.map(function (x) {
+    var rs = job.runs.filter(function (r) { return r.st !== 'R' && inRect(r.cx, r.cy, [x[2], x[3], x[4], x[5]]); });
+    var tot = rs.reduce(function (a, r) { return a + r.ft; }, 0), pl = rs.filter(function (r) { return r.st === 'P'; }).reduce(function (a, r) { return a + r.ft; }, 0);
+    return '<tr' + (S.sheet === x[1] ? ' style="background:#FFF7ED"' : '') + '><td><button class="link" data-a="sheet" data-v="' + x[1] + '">Sheet ' + x[1] + '</button></td><td class="num">' + rs.length + '</td><td class="num">' + num(tot) + ' ft</td><td class="num">' + num(pl) + ' ft</td><td><div class="bar" style="width:100px"><i style="width:' + (tot ? Math.round(pl / tot * 100) : 0) + '%"></i></div></td></tr>';
+  }).join('');
+  var sh = sheets.filter(function (x) { return x[1] === S.sheet; })[0];
+  var vb = sh ? [sh[2] - 10, sh[3] - 10, sh[4] + 20, sh[5] + 20] : null;
+  return '<div><h1>Prints and progress</h1><div class="sub">Each print sheet with how much of its conduit is placed. Click a sheet to zoom the map to it.</div></div>' + jobChips(S.job, 'job') +
+    '<div class="row"><section class="col side"><div class="tbl" style="max-height:560px;overflow:auto"><table><thead><tr><th>Sheet</th><th class="num">Runs</th><th class="num">Design</th><th class="num">Placed</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+    '<section class="col grow">' + (sh ? '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Sheet ' + sh[1] + '</strong><button class="btn sm" data-a="sheet" data-v="">Show whole job</button></div>' : '') + mapSvg(job, { sheets: 1, vb: vb, h: 520 }) + legendRuns() + '</section></div>';
 }
 
-/* ---------- Owner ---------- */
-var CREWS = [
-  { id: 'a', name: 'Crew A · Drill', terms: 'Weekly · Friday · ACH · quick pay 3%', gross: 1248, quick: -37.44, adj: -200, adjNote: ' advance', cycle: 'Weekly', payday: 'Friday', qp: '3', method: 'ACH',
-    lines: [['Bore, 2 pipes', '104 ft', 6, 624], ['Bore, 1 pipe', '96 ft', 5, 480], ['Core hole', '2', 72, 144]] },
-  { id: 'b', name: 'Crew B · Drill', terms: 'Weekly · Friday · check · no quick pay', gross: 2115, quick: 0, adj: 0, adjNote: '', cycle: 'Weekly', payday: 'Friday', qp: '0', method: 'Check',
-    lines: [['Bore, 1 pipe', '330 ft', 5, 1650], ['Core hole', '5', 72, 360], ['Pothole', '3', 35, 105]] },
-  { id: 'c', name: 'Crew C · Restoration', terms: 'Every 2 weeks · Friday · ACH · quick pay 3%', gross: 860, quick: -25.8, adj: 0, adjNote: '', cycle: 'Every 2 weeks', payday: 'Friday', qp: '3', method: 'ACH',
-    lines: [['Sidewalk panel', '4', 140, 560], ['Lawn restore', '3', 100, 300]] }
-];
-function signed(n) { return n < 0 ? '−' + money(-n) : money(n); }
+/* ---------- owner and billing (sample rates on the real placed footage) ---------- */
+var BILL_RATE = 16.5, PAY = [6, 6, 5.5, 5], QP = [3, 0, 3, 0], ADV = [200, 0, 0, 0];
 function ownerView() {
-  var netTotal = 0, unpaidNet = 0;
-  var rows = CREWS.map(function (c) {
-    var net = Math.round((c.gross + c.quick + c.adj) * 100) / 100;
-    netTotal += net; if (!S.paid[c.id]) unpaidNet += net;
-    var paid = S.paid[c.id];
-    return '<tr' + (S.selCrew === c.id ? ' style="background:#FFF7ED"' : '') + '><td><button class="link" data-a="selCrew" data-v="' + c.id + '">' + c.name + '</button><div style="font-size:12px;color:#4B5563">' + c.terms + '</div></td>' +
-      '<td class="num">' + money(c.gross) + '</td><td class="num">' + signed(c.quick) + '</td><td class="num">' + signed(c.adj) + c.adjNote + '</td><td class="num" style="font-weight:700">' + money(net) + '</td>' +
-      '<td><button class="btn sm" data-a="paid" data-v="' + c.id + '" style="border-radius:999px;' + (paid ? 'background:#DCFCE7;color:#14532D;border-color:#86EFAC' : '') + '">' + (paid ? 'Paid ✓' : 'Mark paid') + '</button></td></tr>';
+  var tb = 0, tp = 0;
+  var rows = JOBS.map(function (j) {
+    var ft = weekPlaced(j).reduce(function (a, r) { return a + r.ft; }, 0), gross = ft * PAY[j.i], qp = -gross * QP[j.i] / 100, net = gross + qp - ADV[j.i];
+    tb += ft * BILL_RATE; tp += gross;
+    var paid = S.paid[j.id];
+    return '<tr><td style="font-weight:600">' + j.crew + '<div style="font-size:12px;color:#4B5563;font-weight:400">' + j.label + ' · ' + money(PAY[j.i]) + '/ft · ' + (QP[j.i] ? 'quick pay ' + QP[j.i] + '%' : 'no quick pay') + '</div></td><td class="num">' + num(ft) + ' ft</td><td class="num">' + money(gross) + '</td><td class="num">' + (qp ? '−' + money(-qp) : '$0.00') + '</td><td class="num">' + (ADV[j.i] ? '−' + money(ADV[j.i]) + ' advance' : '$0.00') + '</td><td class="num" style="font-weight:700">' + money(net) + '</td><td><button class="btn sm" data-a="paid" data-v="' + j.id + '" style="border-radius:999px;' + (paid ? 'background:#DCFCE7;border-color:#86EFAC' : '') + '">' + (paid ? 'Paid ✓' : 'Mark paid') + '</button></td></tr>';
   }).join('');
-  var c = CREWS.filter(function (x) { return x.id === S.selCrew; })[0];
-  var lines = c.lines.map(function (l) {
-    return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #EEF0EC"><span>' + l[0] + ' <span style="color:#4B5563">· ' + l[1] + ' × ' + money(l[2]) + '</span></span><strong style="font-weight:600">' + money(l[3]) + '</strong></div>';
-  }).join('');
-  function inp(label, v) { return '<label class="f">' + label + '<input value="' + v + '" style="font-weight:400"></label>'; }
-  return '<div class="wrap">' +
-    '<div><h1>Money · week of Nov 23</h1><div class="sub">Only approved dailies count. Sample numbers and rates.</div></div>' +
-    '<section class="kpis">' +
-    '<div class="card"><div class="kl">Billable work approved</div><div class="kv">$6,812.40</div></div>' +
-    '<div class="card"><div class="kl">Crew pay earned</div><div class="kv">$4,223.00</div></div>' +
-    '<div class="card"><div class="kl">Gross margin</div><div class="kv" style="color:#15803D">$2,589.40 <span style="font-size:16px">· 38%</span></div></div>' +
-    '<div class="card"><div class="kl">Customer owes you</div><div class="kv">$14,906.80</div><div style="font-size:12px;color:#4B5563">2 invoices sent, unpaid</div></div></section>' +
-    '<div class="row"><section class="card col grow" aria-label="Crew payouts">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Crew payouts due Fri, Nov 27</h2><div style="font-size:14px;color:#4B5563">Still to pay: <strong style="color:#16202A">' + money(unpaidNet) + '</strong> of ' + money(netTotal) + '</div></div>' +
-    '<div class="tbl"><table><thead><tr><th>Crew</th><th class="num">Gross</th><th class="num">Quick pay</th><th class="num">Adjustments</th><th class="num">Net</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div style="font-size:13px;color:#4B5563">Quick pay takes the crew\'s % off the gross when they choose to get paid early. Advances and back-charges go in adjustments.</div></section>' +
-    '<section class="card col side" style="gap:14px" aria-label="Selected crew"><h2>' + c.name + ' · how the pay adds up</h2>' +
-    '<div class="col" style="gap:4px">' + lines + '<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding-top:4px"><span>Gross</span><span>' + money(c.gross) + '</span></div></div>' +
-    '<div class="col" style="gap:10px;border-top:1px solid #E2E5E0;padding-top:12px"><div style="font-size:13px;font-weight:600;color:#4B5563">Pay terms</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + inp('Pay cycle', c.cycle) + inp('Payday', c.payday) + inp('Quick pay %', c.qp) + inp('Paid by', c.method) + '</div>' +
-    '<button class="btn sm" data-a="toast" data-v="Adds an advance or back-charge to this crew\'s next payout.">+ Add advance or back-charge</button></div></section></div>' +
-    '</div>';
+  return '<div class="wrap"><div><h1>Money · ' + fs(new Date(LAST.getTime() - 6 * DAY)) + ' – ' + fs(LAST) + '</h1><div class="sub">Real footage placed that week, priced with sample rates: $' + BILL_RATE + '/ft billed, $5–6/ft crew pay.</div></div>' +
+    '<section class="kpis"><div class="card"><div class="kl">Billable work</div><div class="kv">' + money(tb) + '</div></div><div class="card"><div class="kl">Crew pay earned</div><div class="kv">' + money(tp) + '</div></div><div class="card"><div class="kl">Gross margin</div><div class="kv" style="color:#15803D">' + money(tb - tp) + ' <span style="font-size:16px">· ' + (tb ? Math.round((tb - tp) / tb * 100) : 0) + '%</span></div></div></section>' +
+    '<section class="card col"><h2>Crew payouts</h2><div class="tbl"><table><thead><tr><th>Crew</th><th class="num">Placed</th><th class="num">Gross</th><th class="num">Quick pay</th><th class="num">Adjustments</th><th class="num">Net</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="sub">Quick pay takes the crew\'s % off the gross when they choose to be paid early. Advances and back-charges go in adjustments.</div></section></div>';
 }
-
-/* ---------- Billing ---------- */
-var BILL = [
-  ['Span 375 · P-7', 'Directional bore', 'BORE', 104, ' ft', 16.5],
-  ['Span 375 · P-7', 'Extra pipe adder', 'PIPE+', 104, ' ft', 2.5],
-  ['Span 375 · P-7', 'Core hole', 'CORE', 2, '', 197.2],
-  ['Span 368 · P-6', 'Sidewalk panel restore', 'REST-SW', 2, '', 310],
-  ['Span 371 · P-6', 'Lawn restore', 'REST-LN', 1, '', 225]
-];
 function billingView() {
-  var total = 0, count = 0;
-  var rows = BILL.map(function (r, i) {
-    var amt = Math.round(r[3] * r[5] * 100) / 100;
-    if (S.bill[i]) { total += amt; count++; }
-    return '<tr><td><input type="checkbox" class="chk" aria-label="Bill ' + r[1] + ' on ' + r[0] + '" data-a="bill" data-v="' + i + '" ' + (S.bill[i] ? 'checked' : '') + (S.sent ? ' disabled' : '') + '></td>' +
-      '<td style="font-weight:600">' + r[0] + '</td><td>' + r[1] + '</td><td style="color:#4B5563">' + r[2] + '</td><td class="num">' + r[3] + r[4] + '</td><td class="num">' + money(r[5]) + '</td><td class="num" style="font-weight:600">' + money(amt) + '</td></tr>';
-  }).join('');
-  var status = S.sent ? '<span class="pill p-ok">Sent</span>' : '<span class="pill p-gray">Draft</span>';
-  var act = S.sent
-    ? '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="font-size:14px;color:#14532D;font-weight:600">Sent. These lines are now marked invoiced and can\'t bill twice.</div><button class="btn sm" data-a="sent" data-v="0">Undo (demo only)</button></div>'
-    : '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" style="flex:2" data-a="sent" data-v="1"' + (count ? '' : ' disabled') + '>Send invoice</button><button class="btn" style="flex:1" data-a="toast" data-v="Downloads the invoice as a PDF.">PDF</button></div>';
-  function kv(k, v) { return '<div><div style="font-size:12px;color:#4B5563">' + k + '</div><div style="font-weight:600">' + v + '</div></div>'; }
-  var hist = [['INV-1041', 'Job 101 · Maple Ave', 'Nov 20', 6696.2, 'Unpaid · 8 days', 'p-wait'], ['INV-1040', 'Job 102 · Cedar St', 'Nov 16', 5402.1, 'Paid Nov 25', 'p-ok'], ['INV-1039', 'Job 101 · Maple Ave', 'Nov 13', 8210.6, 'Unpaid · 15 days', 'p-bad']].map(function (h) {
-    return '<tr><td style="font-weight:600">' + h[0] + '</td><td>' + h[1] + '</td><td>' + h[2] + '</td><td class="num">' + money(h[3]) + '</td><td><span class="pill ' + h[5] + '">' + h[4] + '</span></td></tr>';
-  }).join('');
-  return '<div class="wrap">' +
-    '<div><h1>Ready to bill · Job 101 Maple Ave</h1><div class="sub">Approved, finished work priced off the customer\'s rate card. Pick lines, preview, send. Sample numbers and rates.</div></div>' +
-    '<div class="row"><section class="card col grow" aria-label="Billable lines"><h2 style="font-size:22px">Billable lines</h2>' +
-    '<div class="tbl"><table><thead><tr><th>Bill</th><th>Item</th><th>Work</th><th>Code</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="alert a-red">Held back: core hole on span 362 has no photo. It joins the next invoice once the crew adds one.</div></section>' +
-    '<section class="card col side" style="gap:14px" aria-label="Invoice preview">' +
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;color:#4B5563;text-transform:uppercase;letter-spacing:.5px;font-weight:600">Invoice</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:24px;font-weight:600">INV-1043</div></div>' + status + '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px">' + kv('Bill to', 'Sample Customer Co.') + kv('Job', 'Job 101 · Maple Ave') + kv('Work dates', 'Nov 23 – 27') + kv('Lines', count) + '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #E2E5E0;border-bottom:1px solid #E2E5E0"><strong>Total</strong><span style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">' + money(total) + '</span></div>' +
-    '<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach photo log (GPS and span on each)</label>' +
-    '<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach redline P-7 v2</label>' +
-    '<div style="font-size:13px;color:#4B5563">Sends to the billing contacts on the customer\'s file.</div>' + act + '</section></div>' +
-    '<section class="card col" aria-label="Sent invoices"><h2>Sent invoices</h2><div class="tbl"><table><thead><tr><th>Invoice</th><th>Job</th><th>Sent</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' + hist + '</tbody></table></div></section>' +
-    '</div>';
+  var j = jobById(S.billJob), runs = weekPlaced(j);
+  var held = runs.filter(function (r) { return RESTO.some(function (x) { return x.job === j.id && x.near === r.n && x.hard && restoState(x)[2] < 9; }); });
+  var bill = runs.filter(function (r) { return held.indexOf(r) < 0; });
+  var total = bill.reduce(function (a, r) { return a + r.ft * BILL_RATE; }, 0);
+  var rows = bill.map(function (r) { return '<tr><td style="font-weight:600">Run ' + r.n + '</td><td>Directional bore</td><td>' + fs(r.d) + '</td><td class="num">' + r.ft + ' ft</td><td class="num">' + money(BILL_RATE) + '</td><td class="num" style="font-weight:600">' + money(r.ft * BILL_RATE) + '</td></tr>'; }).join('');
+  return '<div class="wrap"><div><h1>Ready to bill</h1><div class="sub">Runs placed in the last week, from the real map, priced with a sample rate. Runs with open hard-surface restoration are held back.</div></div>' + jobChips(S.billJob, 'billJob') +
+    '<div class="row"><section class="card col grow"><h2>' + j.label + '</h2>' + (bill.length ? '<div class="tbl"><table><thead><tr><th>Item</th><th>Work</th><th>Placed</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="sub">Nothing placed on this job last week.</div>') +
+    (held.length ? '<div class="alert a-red">Held back: ' + held.map(function (r) { return 'Run ' + r.n; }).join(', ') + ' (open hard-surface restoration nearby).</div>' : '') + '</section>' +
+    '<section class="card col side"><div style="display:flex;justify-content:space-between"><div><div class="kl">Invoice</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:24px;font-weight:600">INV-' + (1043 + j.i) + '</div></div>' + (S.sent ? '<span class="pill p-ok">Sent</span>' : '<span class="pill p-gray">Draft</span>') + '</div>' +
+    '<div class="sub">Bill to Sample Customer Co. · ' + bill.length + ' lines</div><div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #E2E5E0;border-bottom:1px solid #E2E5E0"><strong>Total</strong><span style="font-size:30px;font-weight:700">' + money(total) + '</span></div>' +
+    '<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach photo log</label><label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach redlines</label>' +
+    (S.sent ? '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="color:#14532D;font-weight:600">Sent. These runs are marked invoiced.</span><button class="btn sm" data-a="sent" data-v="0">Undo (demo)</button></div>' : '<button class="btn primary" data-a="sent" data-v="1"' + (bill.length ? '' : ' disabled') + '>Send invoice</button>') + '</section></div></div>';
 }
 
 /* ---------- shell ---------- */
 function render() {
-  document.getElementById('roles').innerHTML = ROLES.map(function (r) {
-    return '<button data-a="role" data-v="' + r[0] + '" ' + pr(S.role === r[0]) + '>' + r[1] + '</button>';
-  }).join('');
-  var v = S.role === 'manager' ? managerView() : S.role === 'owner' ? ownerView() : S.role === 'billing' ? billingView() : fieldView();
-  document.getElementById('app').innerHTML = v;
-  document.title = 'FieldOSS · ' + ROLES.filter(function (r) { return r[0] === S.role; })[0][1] + ' · Demo';
+  document.getElementById('roles').innerHTML = ROLES.map(function (r) { return '<button data-a="role" data-v="' + r[0] + '" ' + pr(S.role === r[0]) + '>' + r[1] + '</button>'; }).join('');
+  var h = '';
+  if (S.role === 'field') h = '<div class="stage"><div class="phone">' + (S.ftab === 'log' ? fieldLog() : S.ftab === 'docs' ? fieldDocs() : fieldToday()) + '</div></div>';
+  else if (S.role === 'owner') h = ownerView();
+  else if (S.role === 'billing') h = billingView();
+  else {
+    var f = { today: officeToday, dailies: officeDailies, crews: officeCrews, locates: officeLocates, runway: officeRunway, resto: officeResto, street: officeStreet, prints: officePrints }[S.otab];
+    h = '<div class="shell"><nav class="snav" aria-label="Office">' + OTABS.map(function (t) { return '<button data-a="otab" data-v="' + t[0] + '" ' + pr(S.otab === t[0]) + '>' + t[1] + '</button>'; }).join('') + '</nav><main class="smain">' + f() + '</main></div>';
+  }
+  document.getElementById('app').innerHTML = h;
+  document.title = 'FieldOSS · ' + (S.role === 'office' ? OTABS.filter(function (t) { return t[0] === S.otab; })[0][1] : ROLES.filter(function (r) { return r[0] === S.role; })[0][1]) + ' · Demo';
 }
+function go(role, tab) { S.role = role; if (tab) S.otab = tab; history.replaceState(null, '', '#' + role + (role === 'office' ? '/' + S.otab : '')); window.scrollTo(0, 0); }
 var ACT = {
-  role: function (v) { S.role = v; if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); window.scrollTo(0, 0); },
-  ftab: function (v) { S.ftab = v; },
-  dtab: function (v) { S.dtab = v; },
-  pipes: function (v) { S.pipes = +v; },
-  spanDone: function () { S.spanDone = !S.spanDone; },
-  punch: function (v) { S.punch[+v] = !S.punch[+v]; },
-  submitDaily: function () { S.daily = 'submitted'; toast('Daily sent to your manager for approval.'); },
-  saveSpan: function () { S.ftab = 'today'; toast('Span 376 saved to today\'s daily.'); },
-  selDaily: function (v) { S.selDaily = v; },
-  dstatus: function (v) { S.dstatus[S.selDaily] = v; if (v === 'approved') toast('Approved and locked for the field.'); },
-  selCrew: function (v) { S.selCrew = v; },
-  paid: function (v) { S.paid[v] = !S.paid[v]; },
-  bill: function (v) { S.bill[+v] = !S.bill[+v]; },
-  sent: function (v) { S.sent = v === '1'; if (S.sent) toast('Invoice INV-1043 sent (demo, nothing actually emailed).'); },
+  role: function (v) { go(v); }, otab: function (v) { go('office', v); }, ftab: function (v) { S.ftab = v; }, dtab: function (v) { S.dtab = v; },
+  job: function (v) { S.job = v; S.mapSel = null; S.mapHits = null; S.sheet = null; }, billJob: function (v) { S.billJob = v; S.sent = false; },
+  tFilter: function (v) { S.tFilter = v; }, pipes: function (v) { S.pipes = +v; }, spanDone: function () { S.spanDone = !S.spanDone; },
+  restoDone: function (v) { S.restoDone[v] = !S.restoDone[v]; }, called: function (v) { S.called[v] = !S.called[v]; },
+  submitDaily: function () { S.daily = 'sent'; toast('Daily sent to the office for approval.'); },
+  saveRun: function () { S.ftab = 'today'; toast('Saved to today\'s daily.'); },
+  selDaily: function (v) { S.selDaily = v; }, dstat: function (v) { S.dstat[S.selDaily] = v; if (v === 'approved') toast('Approved and locked for the crew.'); },
+  paid: function (v) { S.paid[v] = !S.paid[v]; }, sent: function (v) { S.sent = v === '1'; if (S.sent) toast('Invoice sent (demo: nothing was emailed).'); },
+  sheet: function (v) { S.sheet = v || null; },
+  copyWeek: function () { S.week = JSON.parse(JSON.stringify(D.plan)); toast('Copied last week\'s plan.'); },
+  clearWeek: function () { S.week = {}; toast('Week cleared. Runway now shows 0 machines.'); },
+  openTicket: function (v) { var t = TICKETS.filter(function (x) { return x.num === v; })[0]; S.job = t.job; S.mapSel = v; S.mapHits = [t]; go('office', 'locates'); },
+  ticketOnly: function (v) { S.mapSel = v; S.mapHits = TICKETS.filter(function (x) { return x.num === v; }); },
+  copyStreet: function (v) {
+    var j = jobById(v), s = streetDefaults(j);
+    var txt = 'Street sheet ' + j.label + '\nCrew start ' + s.crew + ' · Traffic control ' + s.tc + '\nArea: ' + s.area + '\nSupervisor: ' + s.sup + ' ' + s.phone + '\nEquipment: ' + s.trucks + '\nTraffic control: ' + s.tco + (s.notes ? '\nNotes: ' + s.notes : '');
+    try { navigator.clipboard.writeText(txt).then(function () { toast('Street sheet copied.'); }, function () { toast(txt.split('\n')[0] + ' ready to copy.'); }); } catch (e) { toast('Copy not available here.'); }
+    return true;
+  },
   toast: function (v) { toast(v); return true; }
 };
+function mapPoint(svg, e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-a]');
   if (!el || el.disabled) return;
-  var skip = ACT[el.dataset.a](el.dataset.v, el);
-  if (!skip) render();
+  var a = el.dataset.a;
+  if (a === 'ticket' || a === 'mapclick') {
+    var svg = el.closest('svg'); if (!svg || S.role !== 'office' || S.otab !== 'locates') return;
+    var pt = mapPoint(svg, e), hits = TICKETS.filter(function (t) { return t.job === S.job && (S.tFilter === 'all' || t.st === S.tFilter) && inRect(pt.x, pt.y, t.r); });
+    S.mapHits = hits; S.mapSel = hits.length ? hits[0].num : null; render(); return;
+  }
+  if (!ACT[a]) return;
+  if (!ACT[a](el.dataset.v, el, e)) render();
 });
 document.addEventListener('input', function (e) {
-  var k = e.target.dataset && e.target.dataset.k;
-  if (k) S[k] = e.target.value;
+  var k = e.target.dataset && e.target.dataset.st;
+  if (k) { var p = k.split('|'); S.street[p[0]][p[1]] = e.target.value; }
 });
-window.addEventListener('hashchange', function () {
-  var h = location.hash.slice(1);
-  if (ROLES.some(function (r) { return r[0] === h; })) { S.role = h; render(); }
-});
-(function () {
-  var h = location.hash.slice(1);
-  if (ROLES.some(function (r) { return r[0] === h; })) S.role = h;
-  render();
-})();
+function fromHash() {
+  var h = location.hash.slice(1).split('/');
+  if (ROLES.some(function (r) { return r[0] === h[0]; })) { S.role = h[0]; if (h[1] && OTABS.some(function (t) { return t[0] === h[1]; })) S.otab = h[1]; }
+}
+window.addEventListener('hashchange', function () { fromHash(); render(); });
+setInterval(function () { if (S.role === 'office' && (S.otab === 'resto' || S.otab === 'today') && !document.querySelector('input:focus,textarea:focus')) render(); }, 60000);
+fromHash(); render();
 </script>
 </body>
 </html>
