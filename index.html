@@ -151,10 +151,10 @@ var MNAME = function (m) { return (m[0] === 'D' ? 'Drill ' : 'Missile ') + m.sli
 var S = {
   role: 'field', otab: 'today', ftab: 'today', dtab: 'prints', job: '101', mapSel: null, mapHits: null, tFilter: 'all',
   daily: 'draft', pipes: 2, spanDone: true, restoDone: {}, called: {}, selDaily: null, dstat: {}, paid: {}, sent: false, billJob: '101', sheet: null,
-  week: JSON.parse(JSON.stringify(D.plan)), street: {}
+  _: 0
 };
 var ROLES = [['field', 'Field crew'], ['office', 'Office'], ['owner', 'Owner'], ['billing', 'Billing']];
-var OTABS = [['today', 'Today'], ['dailies', 'Dailies'], ['crews', 'Crews'], ['locates', 'Locates'], ['runway', 'Runway'], ['resto', 'Restoration'], ['street', 'Street sheet'], ['prints', 'Prints']];
+var OTABS = [['today', 'Today'], ['dailies', 'Dailies'], ['schedule', 'Crew schedule'], ['crews', 'Daily call'], ['locates', 'Locates'], ['runway', 'Runway'], ['resto', 'Restoration'], ['prints', 'Prints']];
 var toastTimer;
 function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 2800); }
 
@@ -175,7 +175,7 @@ function runway(job) {
     var hits = tk.filter(function (t) { return inRect(r.cx, r.cy, t.r); });
     if (hits.length) { clear += r.ft; if (hits.every(function (t) { return t.left <= 2; })) soon += r.ft; }
   });
-  var mach = Object.keys(S.week).filter(function (m) { return S.week[m] === job.id; }).length;
+  var mach = machinesFor(job.id);
   var days = mach ? clear / (mach * 200) : 0;
   var placed = 0, total = 0;
   job.runs.forEach(function (r) { if (r.st !== 'R') { total += r.ft; if (r.st === 'P') placed += r.ft; } });
@@ -219,6 +219,104 @@ function jobChips(cur, act) {
   return '<div class="chips" role="group" aria-label="Job">' + JOBS.map(function (j) { return '<button data-a="' + act + '" data-v="' + j.id + '" ' + pr(cur === j.id) + '>' + j.label + '</button>'; }).join('') + '</div>';
 }
 
+/* ---------- crew schedule (demo: changes stay on this page until it reloads) ---------- */
+function isoD(d) { return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function monOf(d) { return addD(md(d), -((d.getDay() + 6) % 7)); }
+function nextWork() { return TODAY.getDay() === 0 ? addD(TODAY, 1) : TODAY; }
+function isoDay(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+var MACHS = Object.keys(D.mach).sort(function (a, b) { return a[0] === b[0] ? +a.slice(1) - +b.slice(1) : a < b ? -1 : 1; });
+var SCH = { weeks: {}, crews: MACHS.map(MNAME), del: null, week: isoD(monOf(nextWork())), pend: false };
+var JOBTONE = { '101': ['#DBEAFE', '#1E3A8A'], '102': ['#CCFBF1', '#134E4A'], '103': ['#FEF3C7', '#78350F'], '104': ['#EDE9FE', '#4C1D95'], OFF: ['#EEF0EC', '#374151'] };
+(function () {
+  var hol = SHIFT ? [] : ['2026-11-26', '2026-11-27'];
+  [monOf(LAST), monOf(nextWork())].forEach(function (w0) {
+    var wk = isoD(w0); if (SCH.weeks[wk]) return;
+    var w = SCH.weeks[wk] = { cells: {}, leads: {} };
+    MACHS.forEach(function (m) {
+      var jid = D.plan[m]; if (!jid) return;
+      for (var i = 0; i < 5; i++) { var di = isoD(addD(w0, i)); if (hol.indexOf(di) < 0) w.cells[MNAME(m) + '|' + di] = { job: jid, start: jid === '102' ? '08:00' : '07:00' }; }
+    });
+    JOBS.forEach(function (j) { var m = MACHS.filter(function (x) { return D.plan[x] === j.id; })[0]; if (m) w.leads[MNAME(m)] = j.crew + ' lead'; });
+  });
+})();
+function jobShort(v) { return v === 'OFF' ? 'Off / shop' : 'Job ' + v; }
+function cellOf(wk, c, dIso) { var w = SCH.weeks[wk]; return (w && w.cells[c + '|' + dIso]) || null; }
+function leadOf(wk, c) { var w = SCH.weeks[wk]; return (w && w.leads[c]) || ''; }
+function schCount(wk, dIso, jid) { var o = { d: 0, m: 0, n: 0 }; SCH.crews.forEach(function (c) { var x = cellOf(wk, c, dIso); if (x && x.job === jid) { o.n++; if (/missile/i.test(c)) o.m++; else if (/drill/i.test(c)) o.d++; } }); return o; }
+function machinesFor(jid) {
+  var nd = nextWork(), wk = isoD(monOf(nd)), di = isoD(nd);
+  if (SCH.crews.some(function (c) { return cellOf(wk, c, di); })) return schCount(wk, di, jid).n;
+  return Object.keys(D.plan).filter(function (m) { return D.plan[m] === jid; }).length;
+}
+function schWeekOf(wk) { return SCH.weeks[wk] || (SCH.weeks[wk] = { cells: {}, leads: {} }); }
+function schText(wk) {
+  var w0 = isoDay(wk), out = ['Crew schedule · week of ' + fs(w0)];
+  [0, 1, 2, 3, 4, 5].forEach(function (i) {
+    var d = addD(w0, i), di = isoD(d), by = {};
+    SCH.crews.forEach(function (c) { var x = cellOf(wk, c, di); if (x && x.job) (by[x.job] = by[x.job] || []).push(c + (leadOf(wk, c) ? ' (' + leadOf(wk, c) + ')' : '') + (x.start ? ' ' + x.start : '')); });
+    var ks = Object.keys(by).sort(); if (!ks.length) return;
+    out.push('', fd(d)); ks.forEach(function (k) { var j = jobById(k); out.push('  ' + (j ? j.label : jobShort(k)) + ': ' + by[k].join(', ')); });
+  });
+  return out.length > 1 ? out.join('\n') : '';
+}
+function schCopyPrev(wk) {
+  var w0 = isoDay(wk);
+  for (var i = 1; i <= 8; i++) {
+    var pw = isoD(addD(w0, -7 * i)), src = SCH.weeks[pw]; if (!src || !Object.keys(src.cells).length) continue;
+    var w = schWeekOf(wk);
+    Object.keys(src.cells).forEach(function (k) { var p = k.split('|'), nd = isoD(addD(w0, Math.round((isoDay(p[1]) - isoDay(pw)) / DAY))); if (!w.cells[p[0] + '|' + nd]) w.cells[p[0] + '|' + nd] = JSON.parse(JSON.stringify(src.cells[k])); });
+    Object.keys(src.leads).forEach(function (k) { if (!w.leads[k]) w.leads[k] = src.leads[k]; });
+    toast('Copied the week of ' + fs(isoDay(pw)) + '. Change anything that\'s different.'); return;
+  }
+  toast('No earlier week has a schedule to copy.');
+}
+function officeSchedule() {
+  var wk = SCH.week, w0 = isoDay(wk), days = [0, 1, 2, 3, 4, 5].map(function (i) { return addD(w0, i); }), base = monOf(nextWork());
+  var weeks = [-1, 0, 1, 2].map(function (i) { return isoD(addD(base, 7 * i)); });
+  var chips = '<div class="chips" role="group" aria-label="Week">' + weeks.map(function (k) { return '<button data-a="schWeek" data-v="' + k + '" ' + pr(wk === k) + '>Week of ' + fs(isoDay(k)) + (k === isoD(base) ? ' (this week)' : '') + '</button>'; }).join('') + '</div>';
+  function opts(cur) { return '<option value="">–</option>' + JOBS.map(function (j) { return '<option value="' + j.id + '"' + (cur === j.id ? ' selected' : '') + '>Job ' + j.id + '</option>'; }).join('') + '<option value="OFF"' + (cur === 'OFF' ? ' selected' : '') + '>Off / shop</option>'; }
+  var rows = SCH.crews.map(function (c, ci) {
+    return '<tr><td style="font-weight:700;white-space:nowrap">' + esc(c) + ' <button class="link" data-a="schDel" data-v="' + ci + '" aria-label="' + esc('Remove ' + c) + '" style="min-height:28px;font-size:12px;color:' + (SCH.del === ci ? '#B91C1C' : '#6B7280') + '">' + (SCH.del === ci ? 'tap again to remove' : '×') + '</button></td>' +
+      '<td style="min-width:130px"><input data-sl="' + ci + '" value="' + esc(leadOf(wk, c)) + '" placeholder="Crew lead" aria-label="' + esc('Crew lead, ' + c) + '" style="width:100%;min-height:40px;border:1px solid #CBD5E1;border-radius:8px;padding:0 8px;font-size:14px"></td>' +
+      days.map(function (d, di) {
+        var x = cellOf(wk, c, isoD(d)) || {}, t = JOBTONE[x.job] || ['#fff', '#16202A'];
+        return '<td style="min-width:118px"><select data-sc="' + ci + '|' + di + '|job" aria-label="' + esc(c + ', ' + fd(d)) + '" style="display:block;width:100%;min-height:40px;border:1px solid #CBD5E1;border-radius:8px;padding:0 6px;font-size:14px;font-weight:600;background:' + t[0] + ';color:' + t[1] + '">' + opts(x.job) + '</select>' +
+          (x.job && x.job !== 'OFF' ? '<input type="time" data-sc="' + ci + '|' + di + '|start" value="' + esc(x.start || '') + '" aria-label="' + esc('Start time, ' + c) + '" style="display:block;margin-top:4px;width:100%;min-height:36px;border:1px solid #CBD5E1;border-radius:8px;padding:0 6px;font-size:13px">' : '') + '</td>';
+      }).join('') + '</tr>';
+  }).join('');
+  var tot = JOBS.map(function (j) {
+    return '<tr style="background:#FAFBF9"><td colspan="2" style="font-weight:600">' + j.label + '<div style="font-size:12px;color:#4B5563;font-weight:400">scheduled · daily call showed (drills / missiles)</div></td>' + days.map(function (d) {
+      var k = schCount(wk, isoD(d), j.id), call = CALLS.filter(function (c) { return c.job === j.id && +c.date === +d; })[0], off = call && k.n && (call.sD !== k.d || call.sM !== k.m);
+      return '<td class="num"' + (off ? ' style="background:#FFFBEB"' : '') + '>' + (k.n ? k.d + ' / ' + k.m : '<span class="g-z">–</span>') + (call ? '<div style="font-size:12px;color:' + (off ? '#92400E' : '#4B5563') + '">showed ' + call.sD + ' / ' + call.sM + '</div>' : '') + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  var empty = !SCH.crews.some(function (c) { return days.some(function (d) { var x = cellOf(wk, c, isoD(d)); return x && x.job; }); });
+  return '<div><h1>Crew schedule</h1><div class="sub">Which drill and missile goes to which job each day, with the start time and crew lead. The bottom rows compare the plan with who showed up on the daily call. Demo: changes stay on this page until it reloads.</div></div>' + chips +
+    '<section class="card col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2>Week of ' + fd(w0) + '</h2><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    (empty ? '<button class="btn sm" data-a="schCopyPrev">Copy the last planned week</button>' : '') + '<button class="btn sm" data-a="schTextCopy">Copy as text</button></div></div>' +
+    '<div class="tbl"><table><thead><tr><th>Machine / crew</th><th>Crew lead</th>' + days.map(function (d) { return '<th>' + fd(d) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + tot + '</tbody></table></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="flex:0 1 260px">Add a machine or crew<input data-schnew placeholder="e.g. Drill 6 or Restoration crew"></label><button class="btn sm" data-a="schAdd">Add</button></div></section>';
+}
+function fieldCrewToday() {
+  var d = nextWork(), wk = isoD(monOf(d)), di = isoD(d);
+  var list = SCH.crews.filter(function (c) { var x = cellOf(wk, c, di); return x && x.job === FJOB.id; });
+  return '<h2 class="sec">Crew on this job · ' + fd(d) + '</h2>' + (list.length ? '<div class="card" style="padding:10px 14px">' + list.map(function (c) { var x = cellOf(wk, c, di); return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px"><span><strong>' + esc(c) + '</strong>' + (leadOf(wk, c) ? ' · ' + esc(leadOf(wk, c)) : '') + '</span><span style="color:#4B5563">' + esc(x.start || '') + '</span></div>'; }).join('') + '</div>' : '<div class="sub">Nothing on the crew schedule for this job yet.</div>');
+}
+function softRender() { if (document.querySelector('input:focus,textarea:focus')) { SCH.pend = true; return; } render(); }
+document.addEventListener('focusout', function () { if (SCH.pend) setTimeout(function () { if (!SCH.pend || document.querySelector('input:focus,textarea:focus')) return; SCH.pend = false; render(); }, 0); });
+document.addEventListener('change', function (e) {
+  var ds = e.target.dataset || {};
+  if (ds.sc) {
+    var q = ds.sc.split('|'), wk = SCH.week, c = SCH.crews[+q[0]], di = isoD(addD(isoDay(wk), +q[1])), w = schWeekOf(wk), k = c + '|' + di, val = e.target.value;
+    if (!c) return;
+    if (q[2] === 'job') { if (!val) delete w.cells[k]; else w.cells[k] = { job: val, start: (w.cells[k] && w.cells[k].start) || (val === 'OFF' ? '' : '07:00') }; }
+    else if (w.cells[k]) w.cells[k].start = val.slice(0, 5);
+    softRender(); return;
+  }
+  if (ds.sl != null) { var cc = SCH.crews[+ds.sl]; if (cc) schWeekOf(SCH.week).leads[cc] = e.target.value.trim().slice(0, 40); }
+});
+
 /* ---------- field (phone) ---------- */
 var FJOB = JOBS[0];
 function nextRuns() {
@@ -242,7 +340,7 @@ function fieldToday() {
     '<div class="ph-main"><div class="card" style="padding:12px 14px;display:flex;gap:10px">' +
     stat('Last daily', fs(LAST)) + stat('Footage', num(last ? last.ft : 0) + ' ft', '#15803D') + stat('Cobble', num(last ? last.cob || 0 : 0) + ' ft') + '</div>' +
     '<h2 class="sec">Next runs to build</h2>' + items +
-    '<h2 class="sec">Needs you</h2>' +
+    fieldCrewToday() + '<h2 class="sec">Needs you</h2>' +
     (exp ? '<div class="alert a-yel">' + exp + ' locate ticket' + (exp > 1 ? 's expire' : ' expires') + ' within 2 days on this job.</div>' : '') +
     (hardLate ? '<div class="alert a-red">' + hardLate + ' restoration ticket' + (hardLate > 1 ? 's are' : ' is') + ' overdue or late for the city call-in.</div>' : '') +
     (last && last.am ? '<div class="alert a-blue">Office note: ' + esc(last.am) + '</div>' : '') +
@@ -340,25 +438,12 @@ function officeDailies() {
     '<div class="tbl"><table><thead><tr><th>Job</th>' + keys.map(function (k) { return '<th class="num">' + fs(sd(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' + grid + '</tbody></table></div></section>';
 }
 function officeCrews() {
-  var days = [0, 1, 2, 3, 4].map(function (i) { return new Date(LAST.getTime() + (i - 2) * DAY); });
-  var hol = ['11-26', '11-27'];
-  var mach = Object.keys(D.mach).sort(function (a, b) { return a[0] === b[0] ? +a.slice(1) - +b.slice(1) : a < b ? -1 : 1; });
-  var rows = mach.map(function (m) {
-    return '<tr><td style="font-weight:600">' + MNAME(m) + '</td>' + days.map(function (d, i) {
-      var key = (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate();
-      if (!SHIFT && hol.indexOf(key) > -1) return '<td class="g-z">Holiday</td>';
-      var jid = S.week[m];
-      return '<td>' + (jid ? '<span class="pill p-blue">Job ' + jid + '</span>' : '<span class="g-z">Off</span>') + '</td>';
-    }).join('') + '</tr>';
-  }).join('');
   var lk = lastKey(), q = callsOn(lk);
   var chk = q.map(function (c) {
     var j = jobById(c.job), diff = (c.eD != null && c.eD !== c.sD) || (c.eM != null && c.eM !== c.sM);
     return '<tr' + (diff ? ' style="background:#FFFBEB"' : '') + '><td style="font-weight:600">' + j.crew + ' · Job ' + j.id + '</td><td class="num">' + c.pD + ' / ' + c.pM + '</td><td class="num">' + c.sD + ' / ' + c.sM + '</td><td class="num">' + (c.eD != null ? c.eD : c.sD) + ' / ' + (c.eM != null ? c.eM : c.sM) + '</td><td class="num">' + num((c.wD + c.wM) * 200) + ' ft</td><td class="num">' + (c.ft != null ? num(c.ft) + ' ft' : '–') + '</td><td class="num">' + (c.ft != null && c.wD + c.wM ? Math.round(c.ft / ((c.wD + c.wM) * 200) * 100) + '%' : '–') + '</td></tr>';
   }).join('');
-  return '<div><h1>Crews</h1><div class="sub">Real machine make-up and schedule, renamed. Drills and missiles both count as machines.</div></div>' +
-    '<section class="card col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2>Week grid</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="copyWeek">Copy last week</button><button class="btn sm" data-a="clearWeek">Clear week</button></div></div>' +
-    '<div class="tbl"><table><thead><tr><th>Machine</th>' + days.map(function (d) { return '<th>' + fd(d) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+  return '<div><h1>Daily call</h1><div class="sub">Check-in and end of day from the real daily call, renamed. Plan machines in Crew schedule.</div></div>' +
     '<section class="card col"><h2>Check-in and end of day · ' + fd(sd(lk)) + '</h2><div class="sub">Drills / missiles. Amber rows ended the day with a different count than showed up.</div>' +
     '<div class="tbl"><table><thead><tr><th>Crew</th><th class="num">Planned</th><th class="num">Showed up</th><th class="num">Worked</th><th class="num">Goal</th><th class="num">Footage</th><th class="num">Of goal</th></tr></thead><tbody>' + chk + '</tbody></table></div></section>';
 }
@@ -410,21 +495,6 @@ function officeResto() {
     jobChips(S.job, 'job') +
     '<div class="row"><section class="col grow"><div class="tbl"><table><thead><tr><th>Ticket</th><th>Surface</th><th>What</th><th>Where</th><th>Entered</th><th>Timer</th><th></th></tr></thead><tbody>' + list + '</tbody></table></div></section>' +
     '<section class="col side">' + mapSvg(jobById(S.job), { resto: 1, h: 360 }) + '<div class="legend"><span>● Soft</span><span>■ Hard</span><span><i style="background:#DC2626"></i>Overdue</span><span><i style="background:#D97706"></i>Due soon</span><span><i style="background:#16A34A"></i>On time</span><span><i style="background:#9CA3AF"></i>Done</span></div></section></div>';
-}
-function streetDefaults(j) {
-  var c = callsOn(lastKey()).filter(function (x) { return x.job === j.id; })[0];
-  var nr = j.runs.filter(function (r) { return r.st === 'N'; });
-  return S.street[j.id] || (S.street[j.id] = { crew: j.id === '102' ? '08:00' : '07:00', tc: '08:00', area: nr.length ? 'Runs ' + nr[0].n + '–' + nr[Math.min(nr.length - 1, 5)].n : '', sup: j.crew + ' lead', phone: '555-01' + (20 + j.i), trucks: c ? c.wD + ' drill, ' + c.wM + ' missile, vac' : '', tco: 'Sample Traffic Control', notes: c && c.pm ? c.pm : '' });
-}
-function officeStreet() {
-  var next = new Date(TODAY.getTime() + DAY); while (next.getDay() === 0 || next.getDay() === 6) next = new Date(next.getTime() + DAY);
-  var cards = JOBS.map(function (j) {
-    var s = streetDefaults(j);
-    function inp(k, l, w) { return '<label class="f" style="flex:' + (w || 1) + ' 1 140px">' + l + '<input data-st="' + j.id + '|' + k + '" value="' + esc(s[k]) + '"></label>'; }
-    return '<section class="card col"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2>' + j.label + ' · ' + j.crew + '</h2><button class="btn sm" data-a="copyStreet" data-v="' + j.id + '">Copy street sheet</button></div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px">' + inp('crew', 'Crew start') + inp('tc', 'Traffic control start') + inp('area', 'Work area', 2) + inp('sup', 'On-site supervisor') + inp('phone', 'Phone') + inp('trucks', 'Equipment', 2) + inp('tco', 'Traffic control company', 2) + inp('notes', 'Notes', 3) + '</div></section>';
-  }).join('');
-  return '<div><h1>Street sheet · ' + fd(next) + '</h1><div class="sub">Tomorrow\'s plan per job. Copy it as text for a message or email. Last entries are kept as the default.</div></div>' + cards;
 }
 function officePrints() {
   var job = jobById(S.job), sheets = D.sheets.filter(function (x) { return x[0] === job.id; });
@@ -478,7 +548,7 @@ function render() {
   else if (S.role === 'owner') h = ownerView();
   else if (S.role === 'billing') h = billingView();
   else {
-    var f = { today: officeToday, dailies: officeDailies, crews: officeCrews, locates: officeLocates, runway: officeRunway, resto: officeResto, street: officeStreet, prints: officePrints }[S.otab];
+    var f = { today: officeToday, dailies: officeDailies, crews: officeCrews, locates: officeLocates, runway: officeRunway, resto: officeResto, schedule: officeSchedule, prints: officePrints }[S.otab];
     h = '<div class="shell"><nav class="snav" aria-label="Office">' + OTABS.map(function (t) { return '<button data-a="otab" data-v="' + t[0] + '" ' + pr(S.otab === t[0]) + '>' + t[1] + '</button>'; }).join('') + '</nav><main class="smain">' + f() + '</main></div>';
   }
   document.getElementById('app').innerHTML = h;
@@ -495,16 +565,13 @@ var ACT = {
   selDaily: function (v) { S.selDaily = v; }, dstat: function (v) { S.dstat[S.selDaily] = v; if (v === 'approved') toast('Approved and locked for the crew.'); },
   paid: function (v) { S.paid[v] = !S.paid[v]; }, sent: function (v) { S.sent = v === '1'; if (S.sent) toast('Invoice sent (demo: nothing was emailed).'); },
   sheet: function (v) { S.sheet = v || null; },
-  copyWeek: function () { S.week = JSON.parse(JSON.stringify(D.plan)); toast('Copied last week\'s plan.'); },
-  clearWeek: function () { S.week = {}; toast('Week cleared. Runway now shows 0 machines.'); },
+  schWeek: function (v) { SCH.week = v; },
+  schCopyPrev: function () { schCopyPrev(SCH.week); },
+  schTextCopy: function () { var t = schText(SCH.week); if (!t) { toast('Nothing scheduled that week.'); return true; } try { navigator.clipboard.writeText(t).then(function () { toast('Schedule copied. Paste it in a text or WhatsApp.'); }, function () { toast('Copy was blocked here.'); }); } catch (e) { toast('Copy not available here.'); } return true; },
+  schAdd: function () { var el = document.querySelector('[data-schnew]'), v = el ? el.value.replace(/[|]/g, ' ').trim().slice(0, 40) : ''; if (!v) return true; if (SCH.crews.some(function (x) { return x.toLowerCase() === v.toLowerCase(); })) { toast(v + ' is already on the list.'); return true; } SCH.crews.push(v); },
+  schDel: function (v) { var i = +v; if (SCH.del === i) { SCH.del = null; SCH.crews.splice(i, 1); return; } SCH.del = i; setTimeout(function () { if (SCH.del === i) { SCH.del = null; render(); } }, 4000); },
   openTicket: function (v) { var t = TICKETS.filter(function (x) { return x.num === v; })[0]; S.job = t.job; S.mapSel = v; S.mapHits = [t]; go('office', 'locates'); },
   ticketOnly: function (v) { S.mapSel = v; S.mapHits = TICKETS.filter(function (x) { return x.num === v; }); },
-  copyStreet: function (v) {
-    var j = jobById(v), s = streetDefaults(j);
-    var txt = 'Street sheet ' + j.label + '\nCrew start ' + s.crew + ' · Traffic control ' + s.tc + '\nArea: ' + s.area + '\nSupervisor: ' + s.sup + ' ' + s.phone + '\nEquipment: ' + s.trucks + '\nTraffic control: ' + s.tco + (s.notes ? '\nNotes: ' + s.notes : '');
-    try { navigator.clipboard.writeText(txt).then(function () { toast('Street sheet copied.'); }, function () { toast(txt.split('\n')[0] + ' ready to copy.'); }); } catch (e) { toast('Copy not available here.'); }
-    return true;
-  },
   toast: function (v) { toast(v); return true; }
 };
 function mapPoint(svg, e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
@@ -520,12 +587,9 @@ document.addEventListener('click', function (e) {
   if (!ACT[a]) return;
   if (!ACT[a](el.dataset.v, el, e)) render();
 });
-document.addEventListener('input', function (e) {
-  var k = e.target.dataset && e.target.dataset.st;
-  if (k) { var p = k.split('|'); S.street[p[0]][p[1]] = e.target.value; }
-});
 function fromHash() {
   var h = location.hash.slice(1).split('/');
+  if (h[1] === 'street') h[1] = 'schedule';
   if (ROLES.some(function (r) { return r[0] === h[0]; })) { S.role = h[0]; if (h[1] && OTABS.some(function (t) { return t[0] === h[1]; })) S.otab = h[1]; }
 }
 window.addEventListener('hashchange', function () { fromHash(); render(); });
