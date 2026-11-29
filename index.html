@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FieldOSS · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202A;--bg:#F4F5F2;--line:#E2E5E0;--muted:#4B5563;--orange:#E8590C;--orange-d:#C2410C;--green:#15803D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+button,input,textarea{font-family:inherit;color:inherit}
+.top{background:var(--ink);color:#fff}
+.top .in{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px}
+.logo span{color:#FB923C}
+.tag{font-size:12px;background:#2A3642;padding:5px 10px;border-radius:999px;color:#E2E8F0}
+.roles{display:flex;flex-wrap:wrap;gap:4px}
+.roles button{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:transparent;color:#CBD5E1;font-size:14px;cursor:pointer}
+.roles button[aria-pressed=true]{background:#2A3642;color:#fff;font-weight:600}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600}
+h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600}
+.sub{font-size:14px;color:var(--muted);padding-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.col{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.grow{flex:999 1 600px;min-width:0}
+.side{flex:1 1 340px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kl{font-size:13px;color:var(--muted)}.kv{font-size:26px;font-weight:700;padding-top:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.p-wait{background:#FEF3C7;color:#78350F}.p-ok{background:#DCFCE7;color:#14532D}.p-bad{background:#FEE2E2;color:#7F1D1D}.p-gray{background:#EEF0EC;color:#374151}
+.btn{min-height:48px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid #CBD5E1;background:#fff}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.sm{min-height:44px;font-size:14px;padding:0 14px;font-weight:600}
+.alert{border-radius:10px;padding:10px 14px;font-size:13px}
+.a-red{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D}.a-yel{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1}
+.f input,.f textarea{min-height:44px;border:1px solid #CBD5E1;border-radius:10px;padding:0 12px;font-size:16px;font-weight:600;width:100%}
+.f textarea{padding:10px 12px;font-size:14px;font-weight:400;resize:vertical}
+.stage{display:flex;justify-content:center;padding:24px 12px}
+.phone{width:390px;max-width:100%;height:min(844px,calc(100vh - 110px));min-height:620px;background:var(--bg);border:10px solid #0B1117;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+@media (max-width:520px){.stage{padding:0}.phone{border:0;border-radius:0;width:100%;height:calc(100vh - 116px);min-height:0}}
+.ph-head{background:var(--ink);color:#fff;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ph-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600}
+.ph-main{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.ph-nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fff}
+.ph-nav button{min-height:52px;border:0;background:#fff;font-size:13px;color:var(--muted);cursor:pointer}
+.ph-nav button[aria-pressed=true]{color:var(--orange-d);font-weight:700}
+.back{background:none;border:0;color:#FDBA74;font-size:14px;font-weight:600;text-align:left;padding:0;min-height:32px;cursor:pointer}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font-size:15px}
+.item.hot{border:2px solid var(--orange)}
+.ico{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:#EEF0EC}
+.sec{margin:0;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.seg{display:grid;gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.photo{height:76px;border-radius:10px;background:#334155;color:#E2E8F0;font-size:11px;display:flex;align-items:flex-end;padding:6px}
+.qcard{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;font-size:14px}
+.qcard[aria-pressed=true]{border:2px solid var(--orange)}
+.bar{height:10px;border-radius:999px;background:var(--line)}.bar i{display:block;height:10px;border-radius:999px;background:var(--orange)}
+.link{background:none;border:0;padding:0;min-height:44px;font-size:14px;font-weight:700;color:#1D4ED8;cursor:pointer;text-align:left}
+.chk{width:20px;height:20px;accent-color:var(--orange);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:5}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div style="display:flex;align-items:center;gap:12px"><div class="logo">Field<span>OSS</span></div><span class="tag">Demo · sample data</span></div>
+  <nav class="roles" id="roles" aria-label="View as"></nav>
+</div></header>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+var S = {
+  role: 'field', ftab: 'today', dtab: 'prints', daily: 'draft',
+  foot: '88', cobble: '0', cores: '1', pipes: 1, spanDone: true,
+  punch: [false, true, false],
+  selDaily: 'a', dstatus: { a: 'submitted', b: 'submitted', c: 'submitted' },
+  selCrew: 'a', paid: { a: false, b: false, c: false },
+  bill: [true, true, true, true, true], sent: false
+};
+var ROLES = [['field', 'Field crew'], ['manager', 'Manager'], ['owner', 'Owner'], ['billing', 'Billing']];
+var COMPANY = 'Demo Fiber Co.';
+function money(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+function pr(b) { return 'aria-pressed="' + (b ? 'true' : 'false') + '"'; }
+var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12h10"/><path d="M14 8l4 4-4 4"/></svg>';
+
+var toastTimer;
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+}
+
+/* ---------- Field (phone) ---------- */
+function phoneNav() {
+  return '<nav class="ph-nav" aria-label="Field menu">' +
+    [['today', 'Today'], ['log', 'Log'], ['docs', 'Prints']].map(function (t) {
+      return '<button data-a="ftab" data-v="' + t[0] + '" ' + pr(S.ftab === t[0]) + '>' + t[1] + '</button>';
+    }).join('') + '</nav>';
+}
+function stat(l, v, c) {
+  return '<div style="flex:1"><div style="font-size:12px;color:#4B5563">' + l + '</div><div style="font-size:20px;font-weight:700;color:' + (c || '#16202A') + '">' + v + '</div></div>';
+}
+function spanItem(name, meta, right, kind) {
+  var icon = kind === 'ok' ? '<div class="ico" style="background:#DCFCE7">' + CHECK + '</div>' :
+    kind === 'hot' ? '<div class="ico" style="background:#FFEDD5">' + ARROW + '</div>' : '<div class="ico"></div>';
+  var rc = kind === 'ok' ? '#15803D' : kind === 'hot' ? '#C2410C' : '#4B5563';
+  return '<button class="item' + (kind === 'hot' ? ' hot' : '') + '" data-a="ftab" data-v="log">' + icon +
+    '<span style="flex:1"><span style="display:block;font-weight:600">' + name + '</span><span style="display:block;font-size:13px;color:#4B5563">' + meta + '</span></span>' +
+    '<span style="font-size:12px;font-weight:600;color:' + rc + '">' + right + '</span></button>';
+}
+function fieldToday() {
+  var pill = S.daily === 'draft' ? '<span class="pill p-wait">Daily: draft</span>' : '<span class="pill p-ok">Daily: submitted</span>';
+  return '<div class="ph-head">' +
+    '<div style="display:flex;justify-content:space-between;font-size:12px;color:#CBD5E1"><span>Crew A · Drill</span><span>Fri, Nov 27</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><div class="ph-title">Job 101 · Maple Ave</div>' + pill + '</div></div>' +
+    '<div class="ph-main">' +
+    '<div class="card" style="padding:12px 14px;display:flex;gap:10px">' + stat('Planned today', '324 ft') + stat('Logged', '104 ft', '#15803D') + stat('Cores', '2') + '</div>' +
+    '<h2 class="sec">Your work today</h2>' +
+    spanItem('Span 375 · P-7', '104 ft · 2 pipes · done', 'Done', 'ok') +
+    spanItem('Span 376 · P-7', '88 ft design · in progress', 'Log', 'hot') +
+    spanItem('Span 377 · P-8', '132 ft design · 1 pipe', 'Planned', '') +
+    '<h2 class="sec">Needs you</h2>' +
+    '<div class="alert a-red">Core on span 362 has no photo. It won\'t bill until it does.</div>' +
+    '<div class="alert a-yel">Locate ticket for P-8 expires tomorrow.</div>' +
+    (S.daily === 'draft'
+      ? '<button class="btn primary" data-a="submitDaily">Submit today\'s daily</button>'
+      : '<div class="alert" style="background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D">Submitted. Your manager approves it next. Switch to the Manager view to see it.</div>') +
+    '</div>' + phoneNav();
+}
+function fieldLog() {
+  var pipes = [1, 2, 3, 4].map(function (n) {
+    return '<button data-a="pipes" data-v="' + n + '" ' + pr(S.pipes === n) + '>' + (n === 4 ? '4+' : n) + '</button>';
+  }).join('');
+  return '<div class="ph-head"><button class="back" data-a="ftab" data-v="today">‹ Today</button>' +
+    '<div class="ph-title">Span 376 · P-7</div><div style="font-size:13px;color:#CBD5E1">Job 101 · 88 ft design · MH-41 to HH-42</div></div>' +
+    '<div class="ph-main">' +
+    '<figure style="margin:0" class="card"><svg width="100%" height="96" viewBox="0 0 340 96" role="img" aria-label="Print sheet P-7 with span 376 between two structures and one core photo pin">' +
+    '<rect width="340" height="96" fill="#F8FAF7"/><path d="M0 70 H340" stroke="#CBD5E1" stroke-width="10"/><path d="M40 46 L300 46" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="28" y="36" width="20" height="20" fill="#16202A"/><rect x="292" y="36" width="20" height="20" fill="#16202A"/><circle cx="170" cy="46" r="9" fill="#1D4ED8"/>' +
+    '<text x="20" y="28" font-size="11" fill="#4B5563" font-family="Inter">MH-41</text><text x="284" y="28" font-size="11" fill="#4B5563" font-family="Inter">HH-42</text><text x="152" y="88" font-size="11" fill="#4B5563" font-family="Inter">core #1</text></svg>' +
+    '<figcaption style="font-size:12px;color:#4B5563;padding-top:6px">Sheet P-7 · tap the line to pin a photo</figcaption></figure>' +
+    '<div class="card col" style="padding:12px 14px">' +
+    '<div style="display:flex;gap:10px"><label class="f">Bore footage (ft)<input data-k="foot" inputmode="decimal" value="' + S.foot + '"></label>' +
+    '<label class="f">Cobble (ft)<input data-k="cobble" inputmode="decimal" value="' + S.cobble + '"></label></div>' +
+    '<div class="col" style="gap:6px"><div style="font-size:13px;font-weight:600">Pipes in the ground</div><div class="seg" role="group" aria-label="Pipes" style="grid-template-columns:repeat(4,1fr)">' + pipes + '</div></div>' +
+    '<label class="f">Core holes<input data-k="cores" inputmode="numeric" value="' + S.cores + '"></label></div>' +
+    '<div class="col" style="gap:8px"><div style="font-size:13px;font-weight:600">Photos (GPS and span saved)</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="photo">Core #1 · GPS ✓</div><div class="photo" style="background:#475569">Bore pit</div>' +
+    '<button class="photo" data-a="toast" data-v="On a phone this opens the camera. The photo saves with GPS and the span." style="background:#fff;border:2px dashed #94A3B8;color:#16202A;font-size:13px;font-weight:600;justify-content:center;align-items:center;cursor:pointer">+ Add photo</button></div></div>' +
+    '<label class="card" style="padding:12px 14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" class="chk" data-a="spanDone" ' + (S.spanDone ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">Span finished end to end</label>' +
+    '<div style="font-size:12px;color:#4B5563;margin-top:-6px">Partial runs stay open and don\'t bill until they\'re finished.</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn" style="flex:1" data-a="toast" data-v="Put on hold. The office sees why.">Put on hold</button>' +
+    '<button class="btn primary" style="flex:2" data-a="saveSpan">Save to today\'s daily</button></div>' +
+    '</div>' + phoneNav();
+}
+function fieldDocs() {
+  var tabs = [['prints', 'Prints'], ['locates', 'Locates'], ['punch', 'Punch list']].map(function (t) {
+    return '<button data-a="dtab" data-v="' + t[0] + '" ' + pr(S.dtab === t[0]) + ' style="font-size:14px">' + t[1] + '</button>';
+  }).join('');
+  var body = '';
+  if (S.dtab === 'prints') {
+    body = '<button class="btn" style="border:2px dashed #94A3B8;font-weight:600" data-a="toast" data-v="Pick a PDF from your phone or email. It files under this job.">+ Upload a PDF the office sent you</button>' +
+      [['Job 101 permit set', 'Sheets P-1 to P-12 · Nov 19', 'Print'], ['P-7 redline v2', 'Spans 374–378 · Nov 26', 'Redline'], ['Traffic control plan', 'Maple Ave closure · Nov 20', 'Permit'], ['Pothole sheet P-8', 'Gas and water crossings · Nov 25', 'Print']].map(function (d) {
+        return '<div class="item" style="cursor:default"><div class="ico" style="width:38px;height:46px;border-radius:6px;background:#FEE2E2;color:#991B1B;font-size:11px;font-weight:700">PDF</div>' +
+          '<span style="flex:1;min-width:0"><span style="display:block;font-weight:600">' + d[0] + '</span><span style="display:block;font-size:12px;color:#4B5563">' + d[1] + '</span></span><span style="font-size:12px;font-weight:600;color:#4B5563">' + d[2] + '</span></div>';
+      }).join('');
+  } else if (S.dtab === 'locates') {
+    body = [['26-114820', 'P-7 · Maple Ave, 100–300 block', 'Good through Dec 4', 'Active', 'p-ok'], ['26-114821', 'P-8 · 3rd Ave to Pine St', 'Expires tomorrow, Nov 28', 'Expiring', 'p-wait'], ['26-109377', 'P-5 · Elm St', 'Expired Nov 21', 'Expired', 'p-bad']].map(function (l) {
+      return '<div class="card col" style="padding:12px 14px;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>Ticket ' + l[0] + '</strong><span class="pill ' + l[4] + '">' + l[3] + '</span></div>' +
+        '<div style="font-size:13px;color:#4B5563">' + l[1] + '</div><div style="font-size:12px;color:#4B5563">' + l[2] + '</div></div>';
+    }).join('') + '<div style="font-size:12px;color:#4B5563">Spans on an expired ticket can\'t be logged until it\'s renewed.</div>';
+  } else {
+    body = [['Re-seed lawn at 120 Maple Ave', 'Span 371 · restoration'], ['Lid flush on HH-38', 'Span 368 · from walk on Nov 24'], ['Clean spoils off sidewalk', 'Span 375 · bore pit']].map(function (p, i) {
+      return '<label class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="chk" data-a="punch" data-v="' + i + '" ' + (S.punch[i] ? 'checked' : '') + ' style="width:22px;height:22px;accent-color:#15803D">' +
+        '<span><span style="display:block;font-weight:600;font-size:15px">' + p[0] + '</span><span style="display:block;font-size:12px;color:#4B5563">' + p[1] + '</span></span></label>';
+    }).join('') + '<button class="btn sm" data-a="toast" data-v="Snap a photo, add a note, and it shows on the print.">+ Add punch item with photo</button>';
+  }
+  return '<div class="ph-head"><div style="font-size:12px;color:#CBD5E1">Job 101 · Maple Ave</div><div class="ph-title">Prints, locates, punch</div></div>' +
+    '<div class="seg" role="tablist" style="grid-template-columns:repeat(3,1fr);padding:12px 16px 0">' + tabs + '</div>' +
+    '<div class="ph-main">' + body + '</div>' + phoneNav();
+}
+function fieldView() {
+  var inner = S.ftab === 'log' ? fieldLog() : S.ftab === 'docs' ? fieldDocs() : fieldToday();
+  return '<div class="stage"><div class="phone">' + inner + '</div></div>';
+}
+
+/* ---------- Manager ---------- */
+var DAILIES = [
+  { id: 'a', crew: 'Crew A', job: 'Job 101 · Maple Ave', date: 'Fri, Nov 27', time: '4:42 pm', summary: '104 ft bore · 2 cores · 5 photos', flag: '',
+    lines: [['Span 375 · P-7', 'Bore, 2 pipes', '104 ft', 'Yes', '3'], ['Span 375 · P-7', 'Core hole', '2', 'Yes', '2']] },
+  { id: 'b', crew: 'Crew B', job: 'Job 102 · Cedar St', date: 'Fri, Nov 27', time: '5:10 pm', summary: '212 ft bore · 3 cores', flag: 'Core #3 has no photo',
+    lines: [['Span 412 · P-2', 'Bore, 1 pipe', '128 ft', 'Yes', '2'], ['Span 413 · P-2', 'Bore, 1 pipe', '84 ft', 'No, partial', '1'], ['Span 412 · P-2', 'Core hole', '3', 'Yes', '2 of 3']] },
+  { id: 'c', crew: 'Crew C', job: 'Job 101 · Restoration', date: 'Thu, Nov 26', time: '3:55 pm', summary: '3 restorations · 6 photos', flag: '',
+    lines: [['Span 368 · P-6', 'Sidewalk panel', '2', 'Yes', '4'], ['Span 371 · P-6', 'Lawn restore', '1', 'Yes', '2']] }
+];
+var DLABEL = { submitted: ['Waiting', 'p-wait'], approved: ['Approved', 'p-ok'], rejected: ['Sent back', 'p-bad'] };
+function managerView() {
+  var st = S.dstatus;
+  var waiting = Object.keys(st).filter(function (k) { return st[k] === 'submitted'; }).length;
+  var approved = Object.keys(st).filter(function (k) { return st[k] === 'approved'; }).length;
+  var queue = DAILIES.map(function (d) {
+    var l = DLABEL[st[d.id]];
+    return '<button class="qcard" data-a="selDaily" data-v="' + d.id + '" ' + pr(S.selDaily === d.id) + '>' +
+      '<span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:15px">' + d.crew + ' · ' + d.job + '</strong><span class="pill ' + l[1] + '">' + l[0] + '</span></span>' +
+      '<span style="font-size:13px;color:#4B5563">' + d.date + ' · ' + d.summary + '</span>' +
+      (d.flag ? '<span style="font-size:13px;color:#991B1B;font-weight:600">' + d.flag + '</span>' : '') + '</button>';
+  }).join('');
+  var d = DAILIES.filter(function (x) { return x.id === S.selDaily; })[0];
+  var s = st[d.id]; var l = DLABEL[s];
+  var rows = d.lines.map(function (r) {
+    var bad = r[4].indexOf('of') > -1;
+    return '<tr><td style="font-weight:600">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td' + (bad ? ' style="color:#991B1B;font-weight:700"' : '') + '>' + r[4] + '</td></tr>';
+  }).join('');
+  var actions = s === 'submitted'
+    ? '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn go" data-a="dstatus" data-v="approved">Approve daily</button><button class="btn" data-a="dstatus" data-v="rejected">Send back to crew</button></div>'
+    : '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div style="font-size:14px;color:#4B5563">' +
+      (s === 'approved' ? 'Approved. The crew can no longer edit it, and its lines are ready for billing and crew pay.' : 'Sent back. The crew sees your note and can fix and resubmit.') +
+      '</div><button class="btn sm" data-a="dstatus" data-v="submitted">Undo (demo only)</button></div>';
+  var photos = ['Core #1 · GPS ✓', 'Core #2 · GPS ✓', 'Bore pit', 'Pothole · gas'].map(function (p, i) {
+    return '<div class="photo" style="height:96px;font-size:12px;padding:8px;background:' + ['#334155', '#475569', '#3F4C5A', '#55606C'][i] + '">' + p + '</div>';
+  }).join('');
+  var jobs = [['Job 101 · Maple Ave', 38, '3,420 of 8,900 ft · 41 items open'], ['Job 102 · Cedar St', 12, '860 of 7,150 ft · 63 items open']].map(function (j) {
+    return '<div class="card col" style="gap:8px"><strong>' + j[0] + '</strong><div class="bar"><i style="width:' + j[1] + '%"></i></div><div style="font-size:13px;color:#4B5563">' + j[2] + '</div></div>';
+  }).join('');
+  return '<div class="wrap">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between"><div><h1>Dailies to approve</h1>' +
+    '<div class="sub">Approved work is locked for the field and flows to billing and crew pay. Managers don\'t see dollar amounts.</div></div>' +
+    '<div style="display:flex;gap:10px"><div class="card" style="padding:8px 14px"><div class="kl">Waiting</div><div style="font-size:20px;font-weight:700">' + waiting + '</div></div>' +
+    '<div class="card" style="padding:8px 14px"><div class="kl">Approved today</div><div style="font-size:20px;font-weight:700;color:#15803D">' + approved + '</div></div></div></div>' +
+    '<div class="row"><section class="col" style="flex:1 1 300px;max-width:440px" aria-label="Queue">' + queue + '</section>' +
+    '<section class="card col grow" style="gap:16px" aria-label="Daily detail">' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start"><div><h2 style="font-size:22px">' + d.crew + ' · ' + d.job + '</h2>' +
+    '<div class="sub">' + d.date + ' · submitted by ' + d.crew + ' lead at ' + d.time + '</div></div><span class="pill ' + l[1] + '">' + l[0] + '</span></div>' +
+    '<div class="tbl"><table><thead><tr><th>Item</th><th>Work</th><th>Qty</th><th>Span finished</th><th>Photos</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="col" style="gap:8px"><div style="font-size:13px;font-weight:600;color:#4B5563">Photo pins on the print</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px">' + photos + '</div></div>' +
+    '<label class="f">Note to the crew (shows if you send it back)<textarea rows="2">Need a photo for core #3 before this can bill.</textarea></label>' +
+    actions + '</section></div>' +
+    '<section class="kpis" aria-label="Job progress">' + jobs + '<div class="card col" style="gap:8px"><strong>Locates</strong><div style="font-size:13px;color:#4B5563">1 ticket expires tomorrow (P-8) · 1 expired (P-5)</div></div></section>' +
+    '</div>';
+}
+
+/* ---------- Owner ---------- */
+var CREWS = [
+  { id: 'a', name: 'Crew A · Drill', terms: 'Weekly · Friday · ACH · quick pay 3%', gross: 1248, quick: -37.44, adj: -200, adjNote: ' advance', cycle: 'Weekly', payday: 'Friday', qp: '3', method: 'ACH',
+    lines: [['Bore, 2 pipes', '104 ft', 6, 624], ['Bore, 1 pipe', '96 ft', 5, 480], ['Core hole', '2', 72, 144]] },
+  { id: 'b', name: 'Crew B · Drill', terms: 'Weekly · Friday · check · no quick pay', gross: 2115, quick: 0, adj: 0, adjNote: '', cycle: 'Weekly', payday: 'Friday', qp: '0', method: 'Check',
+    lines: [['Bore, 1 pipe', '330 ft', 5, 1650], ['Core hole', '5', 72, 360], ['Pothole', '3', 35, 105]] },
+  { id: 'c', name: 'Crew C · Restoration', terms: 'Every 2 weeks · Friday · ACH · quick pay 3%', gross: 860, quick: -25.8, adj: 0, adjNote: '', cycle: 'Every 2 weeks', payday: 'Friday', qp: '3', method: 'ACH',
+    lines: [['Sidewalk panel', '4', 140, 560], ['Lawn restore', '3', 100, 300]] }
+];
+function signed(n) { return n < 0 ? '−' + money(-n) : money(n); }
+function ownerView() {
+  var netTotal = 0, unpaidNet = 0;
+  var rows = CREWS.map(function (c) {
+    var net = Math.round((c.gross + c.quick + c.adj) * 100) / 100;
+    netTotal += net; if (!S.paid[c.id]) unpaidNet += net;
+    var paid = S.paid[c.id];
+    return '<tr' + (S.selCrew === c.id ? ' style="background:#FFF7ED"' : '') + '><td><button class="link" data-a="selCrew" data-v="' + c.id + '">' + c.name + '</button><div style="font-size:12px;color:#4B5563">' + c.terms + '</div></td>' +
+      '<td class="num">' + money(c.gross) + '</td><td class="num">' + signed(c.quick) + '</td><td class="num">' + signed(c.adj) + c.adjNote + '</td><td class="num" style="font-weight:700">' + money(net) + '</td>' +
+      '<td><button class="btn sm" data-a="paid" data-v="' + c.id + '" style="border-radius:999px;' + (paid ? 'background:#DCFCE7;color:#14532D;border-color:#86EFAC' : '') + '">' + (paid ? 'Paid ✓' : 'Mark paid') + '</button></td></tr>';
+  }).join('');
+  var c = CREWS.filter(function (x) { return x.id === S.selCrew; })[0];
+  var lines = c.lines.map(function (l) {
+    return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #EEF0EC"><span>' + l[0] + ' <span style="color:#4B5563">· ' + l[1] + ' × ' + money(l[2]) + '</span></span><strong style="font-weight:600">' + money(l[3]) + '</strong></div>';
+  }).join('');
+  function inp(label, v) { return '<label class="f">' + label + '<input value="' + v + '" style="font-weight:400"></label>'; }
+  return '<div class="wrap">' +
+    '<div><h1>Money · week of Nov 23</h1><div class="sub">Only approved dailies count. Sample numbers and rates.</div></div>' +
+    '<section class="kpis">' +
+    '<div class="card"><div class="kl">Billable work approved</div><div class="kv">$6,812.40</div></div>' +
+    '<div class="card"><div class="kl">Crew pay earned</div><div class="kv">$4,223.00</div></div>' +
+    '<div class="card"><div class="kl">Gross margin</div><div class="kv" style="color:#15803D">$2,589.40 <span style="font-size:16px">· 38%</span></div></div>' +
+    '<div class="card"><div class="kl">Customer owes you</div><div class="kv">$14,906.80</div><div style="font-size:12px;color:#4B5563">2 invoices sent, unpaid</div></div></section>' +
+    '<div class="row"><section class="card col grow" aria-label="Crew payouts">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Crew payouts due Fri, Nov 27</h2><div style="font-size:14px;color:#4B5563">Still to pay: <strong style="color:#16202A">' + money(unpaidNet) + '</strong> of ' + money(netTotal) + '</div></div>' +
+    '<div class="tbl"><table><thead><tr><th>Crew</th><th class="num">Gross</th><th class="num">Quick pay</th><th class="num">Adjustments</th><th class="num">Net</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div style="font-size:13px;color:#4B5563">Quick pay takes the crew\'s % off the gross when they choose to get paid early. Advances and back-charges go in adjustments.</div></section>' +
+    '<section class="card col side" style="gap:14px" aria-label="Selected crew"><h2>' + c.name + ' · how the pay adds up</h2>' +
+    '<div class="col" style="gap:4px">' + lines + '<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding-top:4px"><span>Gross</span><span>' + money(c.gross) + '</span></div></div>' +
+    '<div class="col" style="gap:10px;border-top:1px solid #E2E5E0;padding-top:12px"><div style="font-size:13px;font-weight:600;color:#4B5563">Pay terms</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + inp('Pay cycle', c.cycle) + inp('Payday', c.payday) + inp('Quick pay %', c.qp) + inp('Paid by', c.method) + '</div>' +
+    '<button class="btn sm" data-a="toast" data-v="Adds an advance or back-charge to this crew\'s next payout.">+ Add advance or back-charge</button></div></section></div>' +
+    '</div>';
+}
+
+/* ---------- Billing ---------- */
+var BILL = [
+  ['Span 375 · P-7', 'Directional bore', 'BORE', 104, ' ft', 16.5],
+  ['Span 375 · P-7', 'Extra pipe adder', 'PIPE+', 104, ' ft', 2.5],
+  ['Span 375 · P-7', 'Core hole', 'CORE', 2, '', 197.2],
+  ['Span 368 · P-6', 'Sidewalk panel restore', 'REST-SW', 2, '', 310],
+  ['Span 371 · P-6', 'Lawn restore', 'REST-LN', 1, '', 225]
+];
+function billingView() {
+  var total = 0, count = 0;
+  var rows = BILL.map(function (r, i) {
+    var amt = Math.round(r[3] * r[5] * 100) / 100;
+    if (S.bill[i]) { total += amt; count++; }
+    return '<tr><td><input type="checkbox" class="chk" aria-label="Bill ' + r[1] + ' on ' + r[0] + '" data-a="bill" data-v="' + i + '" ' + (S.bill[i] ? 'checked' : '') + (S.sent ? ' disabled' : '') + '></td>' +
+      '<td style="font-weight:600">' + r[0] + '</td><td>' + r[1] + '</td><td style="color:#4B5563">' + r[2] + '</td><td class="num">' + r[3] + r[4] + '</td><td class="num">' + money(r[5]) + '</td><td class="num" style="font-weight:600">' + money(amt) + '</td></tr>';
+  }).join('');
+  var status = S.sent ? '<span class="pill p-ok">Sent</span>' : '<span class="pill p-gray">Draft</span>';
+  var act = S.sent
+    ? '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="font-size:14px;color:#14532D;font-weight:600">Sent. These lines are now marked invoiced and can\'t bill twice.</div><button class="btn sm" data-a="sent" data-v="0">Undo (demo only)</button></div>'
+    : '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" style="flex:2" data-a="sent" data-v="1"' + (count ? '' : ' disabled') + '>Send invoice</button><button class="btn" style="flex:1" data-a="toast" data-v="Downloads the invoice as a PDF.">PDF</button></div>';
+  function kv(k, v) { return '<div><div style="font-size:12px;color:#4B5563">' + k + '</div><div style="font-weight:600">' + v + '</div></div>'; }
+  var hist = [['INV-1041', 'Job 101 · Maple Ave', 'Nov 20', 6696.2, 'Unpaid · 8 days', 'p-wait'], ['INV-1040', 'Job 102 · Cedar St', 'Nov 16', 5402.1, 'Paid Nov 25', 'p-ok'], ['INV-1039', 'Job 101 · Maple Ave', 'Nov 13', 8210.6, 'Unpaid · 15 days', 'p-bad']].map(function (h) {
+    return '<tr><td style="font-weight:600">' + h[0] + '</td><td>' + h[1] + '</td><td>' + h[2] + '</td><td class="num">' + money(h[3]) + '</td><td><span class="pill ' + h[5] + '">' + h[4] + '</span></td></tr>';
+  }).join('');
+  return '<div class="wrap">' +
+    '<div><h1>Ready to bill · Job 101 Maple Ave</h1><div class="sub">Approved, finished work priced off the customer\'s rate card. Pick lines, preview, send. Sample numbers and rates.</div></div>' +
+    '<div class="row"><section class="card col grow" aria-label="Billable lines"><h2 style="font-size:22px">Billable lines</h2>' +
+    '<div class="tbl"><table><thead><tr><th>Bill</th><th>Item</th><th>Work</th><th>Code</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="alert a-red">Held back: core hole on span 362 has no photo. It joins the next invoice once the crew adds one.</div></section>' +
+    '<section class="card col side" style="gap:14px" aria-label="Invoice preview">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:12px;color:#4B5563;text-transform:uppercase;letter-spacing:.5px;font-weight:600">Invoice</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:24px;font-weight:600">INV-1043</div></div>' + status + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px">' + kv('Bill to', 'Sample Customer Co.') + kv('Job', 'Job 101 · Maple Ave') + kv('Work dates', 'Nov 23 – 27') + kv('Lines', count) + '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #E2E5E0;border-bottom:1px solid #E2E5E0"><strong>Total</strong><span style="font-size:30px;font-weight:700;font-variant-numeric:tabular-nums">' + money(total) + '</span></div>' +
+    '<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach photo log (GPS and span on each)</label>' +
+    '<label style="display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px"><input type="checkbox" class="chk" checked>Attach redline P-7 v2</label>' +
+    '<div style="font-size:13px;color:#4B5563">Sends to the billing contacts on the customer\'s file.</div>' + act + '</section></div>' +
+    '<section class="card col" aria-label="Sent invoices"><h2>Sent invoices</h2><div class="tbl"><table><thead><tr><th>Invoice</th><th>Job</th><th>Sent</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' + hist + '</tbody></table></div></section>' +
+    '</div>';
+}
+
+/* ---------- shell ---------- */
+function render() {
+  document.getElementById('roles').innerHTML = ROLES.map(function (r) {
+    return '<button data-a="role" data-v="' + r[0] + '" ' + pr(S.role === r[0]) + '>' + r[1] + '</button>';
+  }).join('');
+  var v = S.role === 'manager' ? managerView() : S.role === 'owner' ? ownerView() : S.role === 'billing' ? billingView() : fieldView();
+  document.getElementById('app').innerHTML = v;
+  document.title = 'FieldOSS · ' + ROLES.filter(function (r) { return r[0] === S.role; })[0][1] + ' · Demo';
+}
+var ACT = {
+  role: function (v) { S.role = v; if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); window.scrollTo(0, 0); },
+  ftab: function (v) { S.ftab = v; },
+  dtab: function (v) { S.dtab = v; },
+  pipes: function (v) { S.pipes = +v; },
+  spanDone: function () { S.spanDone = !S.spanDone; },
+  punch: function (v) { S.punch[+v] = !S.punch[+v]; },
+  submitDaily: function () { S.daily = 'submitted'; toast('Daily sent to your manager for approval.'); },
+  saveSpan: function () { S.ftab = 'today'; toast('Span 376 saved to today\'s daily.'); },
+  selDaily: function (v) { S.selDaily = v; },
+  dstatus: function (v) { S.dstatus[S.selDaily] = v; if (v === 'approved') toast('Approved and locked for the field.'); },
+  selCrew: function (v) { S.selCrew = v; },
+  paid: function (v) { S.paid[v] = !S.paid[v]; },
+  bill: function (v) { S.bill[+v] = !S.bill[+v]; },
+  sent: function (v) { S.sent = v === '1'; if (S.sent) toast('Invoice INV-1043 sent (demo, nothing actually emailed).'); },
+  toast: function (v) { toast(v); return true; }
+};
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  var skip = ACT[el.dataset.a](el.dataset.v, el);
+  if (!skip) render();
+});
+document.addEventListener('input', function (e) {
+  var k = e.target.dataset && e.target.dataset.k;
+  if (k) S[k] = e.target.value;
+});
+window.addEventListener('hashchange', function () {
+  var h = location.hash.slice(1);
+  if (ROLES.some(function (r) { return r[0] === h; })) { S.role = h; render(); }
+});
+(function () {
+  var h = location.hash.slice(1);
+  if (ROLES.some(function (r) { return r[0] === h; })) S.role = h;
+  render();
+})();
+</script>
+</body>
+</html>
